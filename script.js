@@ -59,42 +59,9 @@
 
   /* ===== 3. Форматирование рублей ===== */
   const formatRubles = (value) =>
-    new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(value) + " ₽";
+    new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(Math.round(value)) + " ₽";
 
-  /* ===== 4. Калькулятор ===== */
-  const initCalculator = () => {
-    const calculator = document.querySelector("#car-calculator");
-    if (!calculator) return;
-    calculator.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!calculator.reportValidity()) return;
-      const carField = calculator.elements.car;
-      const deliveryField = calculator.elements.delivery;
-      const feesField = calculator.elements.fees;
-      const car = Number(carField.value);
-      const delivery = deliveryField.value === "" ? null : Number(deliveryField.value);
-      const fees = feesField.value === "" ? null : Number(feesField.value);
-      if (!Number.isFinite(car) || car < 0 ||
-          (delivery !== null && (!Number.isFinite(delivery) || delivery < 0)) ||
-          (fees !== null && (!Number.isFinite(fees) || fees < 0))) return;
-      const total = car + (delivery ?? 0) + (fees ?? 0) + 50000;
-      const incomplete = delivery === null || fees === null;
-      const totalNode = document.querySelector("#calc-total");
-      const carNode = document.querySelector("#result-car");
-      const deliveryNode = document.querySelector("#result-delivery");
-      const feesNode = document.querySelector("#result-fees");
-      const statusNode = document.querySelector("#calc-status");
-      if (totalNode) totalNode.textContent = formatRubles(total);
-      if (carNode) carNode.textContent = formatRubles(car);
-      if (deliveryNode) deliveryNode.textContent = delivery === null ? "Не указана" : formatRubles(delivery);
-      if (feesNode) feesNode.textContent = fees === null ? "Не указаны" : formatRubles(fees);
-      if (statusNode) statusNode.textContent = incomplete
-        ? "Это сумма только известных расходов. Неуказанные расходы в итог не включены."
-        : "Ориентир по введённым вами суммам. Точный расчёт уточните у менеджера.";
-    });
-  };
-
-  /* ===== 5. Форма заявки → WhatsApp ===== */
+  /* ===== 4. Форма заявки → WhatsApp ===== */
   const initRequestForm = () => {
     const requestForm = document.querySelector("[data-whatsapp-form]");
     if (!requestForm) return;
@@ -121,7 +88,7 @@
     });
   };
 
-  /* ===== 6. Плавный скролл к якорям ===== */
+  /* ===== 5. Плавный скролл к якорям ===== */
   const initSmoothScroll = () => {
     document.querySelectorAll('a[href^="#"]').forEach((link) => {
       link.addEventListener("click", (event) => {
@@ -139,7 +106,7 @@
     });
   };
 
-  /* ===== 7. Прорисовка вертикальных надписей-свитков ===== */
+  /* ===== 6. Прорисовка вертикальных надписей-свитков ===== */
   const initScrollLabels = () => {
     const scrollLabels = document.querySelectorAll(".scroll-label");
     if (!scrollLabels.length) return;
@@ -158,6 +125,142 @@
     }
   };
 
+  /* ===== 7. Курсы ЦБ РФ через JSONP ===== */
+  window.CBR_RATES = { JPY: null, CNY: null, USD: null, EUR: null, date: null };
+
+  window.dataCallback = function (data) {
+    const valute = data.Valute;
+    const getRate = (code) => {
+      if (!valute[code]) return null;
+      return valute[code].Value / valute[code].Nominal;
+    };
+    window.CBR_RATES.JPY = getRate("JPY");
+    window.CBR_RATES.CNY = getRate("CNY");
+    window.CBR_RATES.USD = getRate("USD");
+    window.CBR_RATES.EUR = getRate("EUR");
+    window.CBR_RATES.date = data.Date;
+
+    const list = document.getElementById("cbr-rates-list");
+    const dateNode = document.getElementById("cbr-date");
+    if (list) {
+      const fmt = (v) => (v ? v.toFixed(2) + " ₽" : "—");
+      list.innerHTML = `
+        <span><strong>¥1 (Йена):</strong> ${fmt(window.CBR_RATES.JPY)}</span>
+        <span><strong>¥1 (Юань):</strong> ${fmt(window.CBR_RATES.CNY)}</span>
+        <span><strong>$1:</strong> ${fmt(window.CBR_RATES.USD)}</span>
+        <span><strong>€1:</strong> ${fmt(window.CBR_RATES.EUR)}</span>
+      `;
+    }
+    if (dateNode) dateNode.textContent = "Дата ЦБ: " + data.Date;
+  };
+
+  const loadCbrRates = () => {
+    const s = document.createElement("script");
+    s.src = "https://www.cbr-xml-daily.ru/daily_jsonp.js";
+    s.async = true;
+    s.onerror = () => {
+      const list = document.getElementById("cbr-rates-list");
+      if (list) list.textContent = "Не удалось загрузить курсы ЦБ. Используются резервные значения.";
+    };
+    document.head.appendChild(s);
+  };
+
+  /* ===== 8. Калькулятор растаможки ===== */
+  const initCarCalculator = () => {
+    const form = document.querySelector("#car-calculator");
+    if (!form) return;
+
+    const getRates = () => {
+      if (window.CBR_RATES && window.CBR_RATES.JPY && window.CBR_RATES.CNY && window.CBR_RATES.EUR) {
+        return { JPY: window.CBR_RATES.JPY, CNY: window.CBR_RATES.CNY, EUR: window.CBR_RATES.EUR };
+      }
+      // Резервные курсы (если ЦБ не ответил)
+      return { JPY: 0.518, CNY: 11.50, EUR: 98.00 };
+    };
+
+    const calcDuty = (priceRub, age, volume, EUR) => {
+      if (age === "3to5") {
+        let rateEur = 0;
+        if (volume <= 1000) rateEur = 1.5;
+        else if (volume <= 1500) rateEur = 1.7;
+        else if (volume <= 1800) rateEur = 2.5;
+        else if (volume <= 2300) rateEur = 2.7;
+        else if (volume <= 3000) rateEur = 3.0;
+        else rateEur = 3.6;
+        return rateEur * volume * EUR;
+      }
+      if (age === "over5") {
+        let rateEur = 0;
+        if (volume <= 1000) rateEur = 3.0;
+        else if (volume <= 1500) rateEur = 3.2;
+        else if (volume <= 1800) rateEur = 3.5;
+        else if (volume <= 3000) rateEur = 4.8;
+        else rateEur = 5.7;
+        return rateEur * volume * EUR;
+      }
+      const priceEur = priceRub / EUR;
+      let percent = 0, minRate = 0;
+      if (priceEur <= 8500) { percent = 0.54; minRate = 2.5; }
+      else if (priceEur <= 16700) { percent = 0.48; minRate = 3.5; }
+      else if (priceEur <= 42300) { percent = 0.48; minRate = 5.5; }
+      else if (priceEur <= 84500) { percent = 0.48; minRate = 7.5; }
+      else if (priceEur <= 169000) { percent = 0.48; minRate = 15; }
+      else { percent = 0.48; minRate = 20; }
+      return Math.max(priceRub * percent, minRate * volume * EUR);
+    };
+
+    const calcUtil = (age, volume, power) => {
+      const base = 20000;
+      if (power <= 160 && volume <= 3000) {
+        return age === "under3" ? base * 0.17 : base * 0.26;
+      }
+      if (volume <= 2000 && power <= 190) return 900000;
+      if (volume <= 2000) return 1200000;
+      if (volume <= 3000) return 1500000;
+      return 2000000;
+    };
+
+    const calcFee = (priceRub) => {
+      if (priceRub <= 200000) return 775;
+      if (priceRub <= 450000) return 1550;
+      if (priceRub <= 1200000) return 3100;
+      if (priceRub <= 2700000) return 8530;
+      if (priceRub <= 4200000) return 13541;
+      if (priceRub <= 5500000) return 21344;
+      if (priceRub <= 10000000) return 49240;
+      return 49240;
+    };
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const price = Number(form.elements.price.value);
+      const currency = form.elements.currency.value;
+      const age = form.elements.age.value;
+      const volume = Number(form.elements.volume.value);
+      const power = Number(form.elements.power.value);
+      const delivery = form.elements.delivery.value === "" ? 0 : Number(form.elements.delivery.value);
+
+      if (!price || !volume || !power) return;
+
+      const rates = getRates();
+      const rate = rates[currency] || 1;
+      const priceRub = price * rate;
+      const duty = calcDuty(priceRub, age, volume, rates.EUR);
+      const util = calcUtil(age, volume, power);
+      const fee = calcFee(priceRub);
+      const total = priceRub + duty + util + fee + delivery + 50000;
+
+      document.querySelector("#calc-total").textContent = formatRubles(total);
+      document.querySelector("#result-car").textContent = formatRubles(priceRub);
+      document.querySelector("#result-duty").textContent = formatRubles(duty);
+      document.querySelector("#result-util").textContent = formatRubles(util);
+      document.querySelector("#result-fee").textContent = formatRubles(fee);
+      document.querySelector("#result-delivery").textContent = delivery ? formatRubles(delivery) : "Не указана";
+      document.querySelector("#calc-status").textContent =
+        "Ориентир по введённым параметрам. Точный расчёт — у менеджера.";
+    });
+  };
+
   /* ===== Запуск ===== */
   document.addEventListener("DOMContentLoaded", async () => {
     await Promise.all([
@@ -166,9 +269,10 @@
     ]);
     initMenu();
     initYear();
-    initCalculator();
     initRequestForm();
     initSmoothScroll();
     initScrollLabels();
+    loadCbrRates();
+    initCarCalculator();
   });
 })();
