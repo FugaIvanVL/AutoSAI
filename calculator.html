@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f1e6">
-  <meta name="description" content="Калькулятор привоза автомобиля из Японии и Китая: пошлина, утильсбор, таможенный сбор, курс ЦБ и комиссия АвтоСАИ.">
+  <meta name="description" content="Калькулятор привоза автомобиля из Японии и Китая: пошлина, утильсбор, таможенный сбор, расходы по стране, курс ЦБ и комиссия АвтоСАИ.">
   <title>Калькулятор растаможки — АвтоСАИ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,6 +16,10 @@
     .cbr-rates-list span{white-space:nowrap}
     .cbr-date{margin-top:8px;font-size:12px;color:var(--muted)}
     .calc-form-head{display:flex;justify-content:space-between;gap:16px;font-size:10px;letter-spacing:.16em;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
+    .country-expenses{margin:8px 0 16px;padding:14px 16px;border:1px dashed var(--gold);border-radius:var(--radius);background:var(--soft);font-size:13px;line-height:1.5}
+    .country-expenses strong{color:var(--ink)}
+    .country-expenses .star{color:var(--accent);font-weight:700}
+    .country-expenses small{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
   </style>
 </head>
 <body>
@@ -40,6 +44,11 @@
           <option value="japan">Япония</option>
           <option value="china">Китай</option>
         </select>
+
+        <div class="country-expenses" id="country-expenses">
+          Расходы по Японии: <strong>130 000 йен</strong><span class="star">*</span>
+          <small>* Усреднённая стоимость. Зависит от удалённости аукциона от порта.</small>
+        </div>
 
         <label for="calc-price">Стоимость автомобиля (в валюте страны)</label>
         <input id="calc-price" name="price" type="number" min="0" step="1000" placeholder="Например, 1 500 000" required>
@@ -83,6 +92,7 @@
 
         <div class="result-breakdown">
           <div><span>Автомобиль</span><strong id="result-car">—</strong></div>
+          <div><span>Расходы по стране</span><strong id="result-country-exp">—</strong></div>
           <div><span>Пошлина (единая ставка)</span><strong id="result-duty">—</strong></div>
           <div><span>Утилизационный сбор</span><strong id="result-util">—</strong></div>
           <div><span>Таможенный сбор</span><strong id="result-fee">—</strong></div>
@@ -91,6 +101,7 @@
         </div>
 
         <p class="calc-caution"><strong>Важно:</strong> для физлиц с мощностью > 160 л.с. утильсбор считается по полной (коммерческой) ставке — итог может быть значительно выше.</p>
+        <p class="calc-caution" id="result-country-note"><span style="color:var(--gold)">*</span> Расходы по стране — усреднённые. Зависят от удалённости аукциона от порта.</p>
         <a class="button button-light" href="index.html#request" style="margin-top:16px">Уточнить у менеджера <span aria-hidden="true">↗</span></a>
 
         <div class="cbr-rates" id="cbr-rates">
