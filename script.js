@@ -1,4 +1,5 @@
 (() => {
+  /* ===== 1. Мобильное меню ===== */
   const menuButton = document.querySelector(".menu-toggle");
   const mobileMenu = document.querySelector(".mobile-nav");
 
@@ -9,6 +10,7 @@
       menuButton.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
     });
 
+    // Закрытие при клике по ссылке
     mobileMenu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         mobileMenu.classList.remove("is-open");
@@ -16,15 +18,37 @@
         menuButton.setAttribute("aria-label", "Открыть меню");
       });
     });
+
+    // Закрытие при клике вне меню (добавлено)
+    document.addEventListener("click", (event) => {
+      if (!mobileMenu.classList.contains("is-open")) return;
+      if (mobileMenu.contains(event.target) || menuButton.contains(event.target)) return;
+      mobileMenu.classList.remove("is-open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Открыть меню");
+    });
+
+    // Закрытие по Escape (добавлено)
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (!mobileMenu.classList.contains("is-open")) return;
+      mobileMenu.classList.remove("is-open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Открыть меню");
+      menuButton.focus();
+    });
   }
 
+  /* ===== 2. Год в подвале ===== */
   document.querySelectorAll("[data-year]").forEach((node) => {
     node.textContent = String(new Date().getFullYear());
   });
 
+  /* ===== 3. Форматирование рублей ===== */
   const formatRubles = (value) =>
     new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(value) + " ₽";
 
+  /* ===== 4. Калькулятор ===== */
   const calculator = document.querySelector("#car-calculator");
 
   if (calculator) {
@@ -47,18 +71,25 @@
       const total = car + (delivery ?? 0) + (fees ?? 0) + 50000;
       const incomplete = delivery === null || fees === null;
 
-      document.querySelector("#calc-total").textContent = formatRubles(total);
-      document.querySelector("#result-car").textContent = formatRubles(car);
-      document.querySelector("#result-delivery").textContent =
+      const totalNode = document.querySelector("#calc-total");
+      const carNode = document.querySelector("#result-car");
+      const deliveryNode = document.querySelector("#result-delivery");
+      const feesNode = document.querySelector("#result-fees");
+      const statusNode = document.querySelector("#calc-status");
+
+      if (totalNode) totalNode.textContent = formatRubles(total);
+      if (carNode) carNode.textContent = formatRubles(car);
+      if (deliveryNode) deliveryNode.textContent =
         delivery === null ? "Не указана" : formatRubles(delivery);
-      document.querySelector("#result-fees").textContent =
+      if (feesNode) feesNode.textContent =
         fees === null ? "Не указаны" : formatRubles(fees);
-      document.querySelector("#calc-status").textContent = incomplete
+      if (statusNode) statusNode.textContent = incomplete
         ? "Это сумма только известных расходов. Неуказанные расходы в итог не включены."
         : "Ориентир по введённым вами суммам. Точный расчёт уточните у менеджера.";
     });
   }
 
+  /* ===== 5. Форма заявки → WhatsApp ===== */
   const requestForm = document.querySelector("[data-whatsapp-form]");
 
   if (requestForm) {
@@ -92,4 +123,23 @@
       }
     });
   }
+
+  /* ===== 6. Плавный скролл к якорям (добавлено) ===== */
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const href = link.getAttribute("href");
+      if (!href || href === "#" || href === "#main") return;
+
+      const target = document.querySelector(href);
+      if (!target) return;
+
+      event.preventDefault();
+      const header = document.querySelector(".site-header");
+      const offset = header ? header.offsetHeight + 16 : 16;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+
+      window.scrollTo({ top, behavior: "smooth" });
+      history.replaceState(null, "", href);
+    });
+  });
 })();
