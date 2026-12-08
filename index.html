@@ -15,19 +15,23 @@
   <a class="skip-link" href="#main">Перейти к содержимому</a>
   <div id="site-header"></div>
   <main id="main">
+    
+    <!-- Строгий Hero -->
     <section class="hero container" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="eyebrow-line"></span> ПРИВОЗ АВТО ПОД ЗАКАЗ · ЯПОНИЯ / КИТАЙ</div>
-        <h1 id="hero-title">Автомобиль<br>из-за границы.<br><em>Без лишнего.</em></h1>
-        <p class="hero-lead">Привозим автомобили из Японии и Китая по договору. Работаем с отчётностью и без накруток. Наша комиссия — <strong>50 000 ₽.</strong></p>
+        <div class="eyebrow"><span class="eyebrow-line"></span> ОФИЦИАЛЬНЫЙ ПРИВОЗ АВТО ИЗ ЯПОНИИ И КИТАЯ</div>
+        <h1 id="hero-title" style="margin: 40px 0 24px; font-size: clamp(42px, 4.5vw, 64px); line-height: 1.1;">
+          Прозрачный привоз<br>автомобилей<br><em style="color: var(--accent);">по договору.</em>
+        </h1>
+        <p class="hero-lead">Работаем с физическими и юридическими лицами. Полная отчетность, фиксированная комиссия <strong>50 000 ₽</strong> и юридические гарантии на каждом этапе.</p>
         <div class="hero-actions">
-          <a class="button button-dark" href="#request">Обсудить автомобиль <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="calculator.html">Рассчитать бюджет <span aria-hidden="true">↗</span></a>
+          <a class="button button-dark" href="#request">Оставить заявку <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="calculator.html">Рассчитать стоимость <span aria-hidden="true">↗</span></a>
         </div>
         <div class="hero-metrics" aria-label="Факты о компании">
-          <div><strong>2 года</strong><span>работаем для клиентов</span></div>
-          <div><strong>50 000 ₽</strong><span>комиссия компании</span></div>
-          <div><strong>до 1 мес.</strong><span>стоянка бесплатно</span></div>
+          <div><strong>2 года</strong><span>успешной работы</span></div>
+          <div><strong>100%</strong><span>по официальному договору</span></div>
+          <div><strong>до 1 мес.</strong><span>бесплатная стоянка</span></div>
         </div>
       </div>
       <div class="hero-art" aria-label="Графическая композиция: путь автомобиля из Японии и Китая во Владивосток">
@@ -43,233 +47,53 @@
       </div>
     </section>
 
-    <!-- Городская сцена с машинами (день) -->
+    <!-- Сцена -->
     <section class="city-scene" aria-hidden="true">
       <svg class="city-svg" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Азиатский город, дорога и две встречные машины">
         <defs>
-          <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#cfe6f2"/>
-            <stop offset="55%" stop-color="#f5e9c8"/>
-            <stop offset="100%" stop-color="#f5d9a8"/>
-          </linearGradient>
-          <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0%" stop-color="#fff2c4" stop-opacity="0.95"/>
-            <stop offset="60%" stop-color="#ffe08a" stop-opacity="0.55"/>
-            <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
-          </radialGradient>
-          <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4a4a44"/>
-            <stop offset="100%" stop-color="#2a2a26"/>
-          </linearGradient>
-          <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#b8332a"/>
-            <stop offset="100%" stop-color="#7a1f18"/>
-          </linearGradient>
-          <linearGradient id="suvBody" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2d6a4f"/>
-            <stop offset="100%" stop-color="#1a3f2e"/>
-          </linearGradient>
-          <linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
-            <stop offset="100%" stop-color="#f0ece0" stop-opacity="0.85"/>
-          </linearGradient>
+          <linearGradient id="skyDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#cfe6f2"/><stop offset="55%" stop-color="#f5e9c8"/><stop offset="100%" stop-color="#f5d9a8"/></linearGradient>
+          <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#fff2c4" stop-opacity="0.95"/><stop offset="60%" stop-color="#ffe08a" stop-opacity="0.55"/><stop offset="100%" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+          <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a4a44"/><stop offset="100%" stop-color="#2a2a26"/></linearGradient>
+          <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b8332a"/><stop offset="100%" stop-color="#7a1f18"/></linearGradient>
+          <linearGradient id="suvBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2d6a4f"/><stop offset="100%" stop-color="#1a3f2e"/></linearGradient>
+          <linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/><stop offset="100%" stop-color="#f0ece0" stop-opacity="0.85"/></linearGradient>
         </defs>
-
         <rect width="1440" height="420" fill="url(#skyDay)"/>
-        <circle cx="1150" cy="110" r="120" fill="url(#sunGlow)"/>
-        <circle cx="1150" cy="110" r="46" fill="#fff6d8" opacity="0.95"/>
-        <circle cx="1150" cy="110" r="46" fill="none" stroke="#f0b429" stroke-width="1.5" opacity="0.5"/>
-
+        <circle cx="1150" cy="110" r="120" fill="url(#sunGlow)"/><circle cx="1150" cy="110" r="46" fill="#fff6d8" opacity="0.95"/><circle cx="1150" cy="110" r="46" fill="none" stroke="#f0b429" stroke-width="1.5" opacity="0.5"/>
         <g class="clouds" fill="url(#cloudGrad)">
-          <g class="cloud cloud-1">
-            <ellipse cx="0" cy="0" rx="60" ry="18"/>
-            <ellipse cx="35" cy="-8" rx="40" ry="18"/>
-            <ellipse cx="-30" cy="-4" rx="34" ry="14"/>
-          </g>
-          <g class="cloud cloud-2">
-            <ellipse cx="0" cy="0" rx="80" ry="22"/>
-            <ellipse cx="45" cy="-12" rx="50" ry="22"/>
-            <ellipse cx="-40" cy="-6" rx="44" ry="16"/>
-          </g>
-          <g class="cloud cloud-3">
-            <ellipse cx="0" cy="0" rx="50" ry="14"/>
-            <ellipse cx="28" cy="-7" rx="32" ry="14"/>
-            <ellipse cx="-24" cy="-3" rx="28" ry="11"/>
-          </g>
-          <g class="cloud cloud-4">
-            <ellipse cx="0" cy="0" rx="70" ry="20"/>
-            <ellipse cx="38" cy="-10" rx="42" ry="18"/>
-            <ellipse cx="-34" cy="-5" rx="38" ry="15"/>
-          </g>
+          <g class="cloud cloud-1"><ellipse cx="0" cy="0" rx="60" ry="18"/><ellipse cx="35" cy="-8" rx="40" ry="18"/><ellipse cx="-30" cy="-4" rx="34" ry="14"/></g>
+          <g class="cloud cloud-2"><ellipse cx="0" cy="0" rx="80" ry="22"/><ellipse cx="45" cy="-12" rx="50" ry="22"/><ellipse cx="-40" cy="-6" rx="44" ry="16"/></g>
+          <g class="cloud cloud-3"><ellipse cx="0" cy="0" rx="50" ry="14"/><ellipse cx="28" cy="-7" rx="32" ry="14"/><ellipse cx="-24" cy="-3" rx="28" ry="11"/></g>
+          <g class="cloud cloud-4"><ellipse cx="0" cy="0" rx="70" ry="20"/><ellipse cx="38" cy="-10" rx="42" ry="18"/><ellipse cx="-34" cy="-5" rx="38" ry="15"/></g>
         </g>
-
         <path d="M0 260 L160 190 L300 240 L460 170 L620 235 L780 180 L940 245 L1100 195 L1260 250 L1440 200 L1440 300 L0 300 Z" fill="#c7d6cc" opacity="0.55"/>
         <path d="M0 285 L180 240 L340 275 L520 225 L700 270 L880 235 L1060 280 L1240 245 L1440 275 L1440 320 L0 320 Z" fill="#a9c0b1" opacity="0.65"/>
-
         <g fill="#9bb0a1" opacity="0.85">
-          <rect x="40" y="230" width="46" height="110"/>
-          <rect x="96" y="210" width="36" height="130"/>
-          <rect x="150" y="245" width="52" height="95"/>
-          <rect x="220" y="200" width="42" height="140"/>
-          <rect x="280" y="235" width="60" height="105"/>
-          <rect x="360" y="215" width="38" height="125"/>
-          <rect x="420" y="240" width="48" height="100"/>
-          <rect x="490" y="205" width="40" height="135"/>
-          <rect x="560" y="250" width="55" height="90"/>
-          <rect x="640" y="225" width="42" height="115"/>
-          <rect x="700" y="215" width="36" height="125"/>
-          <rect x="760" y="240" width="52" height="100"/>
-          <rect x="840" y="205" width="44" height="135"/>
-          <rect x="900" y="235" width="38" height="105"/>
-          <rect x="960" y="220" width="50" height="120"/>
-          <rect x="1030" y="245" width="42" height="95"/>
-          <rect x="1090" y="210" width="36" height="130"/>
-          <rect x="1150" y="240" width="54" height="100"/>
-          <rect x="1220" y="220" width="40" height="120"/>
-          <rect x="1280" y="250" width="48" height="90"/>
-          <rect x="1340" y="215" width="38" height="125"/>
-          <rect x="1400" y="240" width="36" height="100"/>
+          <rect x="40" y="230" width="46" height="110"/><rect x="96" y="210" width="36" height="130"/><rect x="150" y="245" width="52" height="95"/><rect x="220" y="200" width="42" height="140"/><rect x="280" y="235" width="60" height="105"/><rect x="360" y="215" width="38" height="125"/><rect x="420" y="240" width="48" height="100"/><rect x="490" y="205" width="40" height="135"/><rect x="560" y="250" width="55" height="90"/><rect x="640" y="225" width="42" height="115"/><rect x="700" y="215" width="36" height="125"/><rect x="760" y="240" width="52" height="100"/><rect x="840" y="205" width="44" height="135"/><rect x="900" y="235" width="38" height="105"/><rect x="960" y="220" width="50" height="120"/><rect x="1030" y="245" width="42" height="95"/><rect x="1090" y="210" width="36" height="130"/><rect x="1150" y="240" width="54" height="100"/><rect x="1220" y="220" width="40" height="120"/><rect x="1280" y="250" width="48" height="90"/><rect x="1340" y="215" width="38" height="125"/><rect x="1400" y="240" width="36" height="100"/>
         </g>
-
         <g fill="#6f8577">
-          <rect x="80" y="270" width="70" height="80"/>
-          <path d="M70 270 L115 240 L160 270 Z" fill="#5b6f62"/>
-          <rect x="200" y="250" width="46" height="100"/>
-          <path d="M188 250 L223 222 L258 250 Z" fill="#556859"/>
-          <path d="M196 268 L223 248 L250 268 Z" fill="#556859"/>
-          <path d="M204 286 L223 272 L242 286 Z" fill="#556859"/>
-          <rect x="300" y="225" width="52" height="125"/>
-          <rect x="308" y="215" width="36" height="12" fill="#556859"/>
-          <rect x="400" y="260" width="82" height="90"/>
-          <path d="M388 260 L441 228 L494 260 Z" fill="#5b6f62"/>
-          <rect x="540" y="248" width="50" height="102"/>
-          <path d="M526 248 L565 218 L604 248 Z" fill="#556859"/>
-          <path d="M536 268 L565 246 L594 268 Z" fill="#556859"/>
-          <path d="M546 288 L565 274 L584 288 Z" fill="#556859"/>
-          <rect x="630" y="245" width="90" height="105"/>
-          <rect x="640" y="235" width="70" height="12" fill="#556859"/>
-          <rect x="770" y="265" width="66" height="85"/>
-          <path d="M758 265 L803 235 L848 265 Z" fill="#5b6f62"/>
-          <rect x="880" y="230" width="40" height="120"/>
-          <path d="M872 230 L900 205 L928 230 Z" fill="#556859"/>
-          <rect x="970" y="255" width="78" height="95"/>
-          <path d="M958 255 L1009 222 L1060 255 Z" fill="#5b6f62"/>
-          <rect x="1090" y="240" width="48" height="110"/>
-          <path d="M1076 240 L1114 210 L1152 240 Z" fill="#556859"/>
-          <path d="M1086 260 L1114 238 L1142 260 Z" fill="#556859"/>
-          <path d="M1096 280 L1114 266 L1132 280 Z" fill="#556859"/>
-          <rect x="1180" y="250" width="84" height="100"/>
-          <rect x="1300" y="265" width="64" height="85"/>
-          <path d="M1288 265 L1332 235 L1376 265 Z" fill="#5b6f62"/>
+          <rect x="80" y="270" width="70" height="80"/><path d="M70 270 L115 240 L160 270 Z" fill="#5b6f62"/><rect x="200" y="250" width="46" height="100"/><path d="M188 250 L223 222 L258 250 Z" fill="#556859"/><path d="M196 268 L223 248 L250 268 Z" fill="#556859"/><path d="M204 286 L223 272 L242 286 Z" fill="#556859"/><rect x="300" y="225" width="52" height="125"/><rect x="308" y="215" width="36" height="12" fill="#556859"/><rect x="400" y="260" width="82" height="90"/><path d="M388 260 L441 228 L494 260 Z" fill="#5b6f62"/><rect x="540" y="248" width="50" height="102"/><path d="M526 248 L565 218 L604 248 Z" fill="#556859"/><path d="M536 268 L565 246 L594 268 Z" fill="#556859"/><path d="M546 288 L565 274 L584 288 Z" fill="#556859"/><rect x="630" y="245" width="90" height="105"/><rect x="640" y="235" width="70" height="12" fill="#556859"/><rect x="770" y="265" width="66" height="85"/><path d="M758 265 L803 235 L848 265 Z" fill="#5b6f62"/><rect x="880" y="230" width="40" height="120"/><path d="M872 230 L900 205 L928 230 Z" fill="#556859"/><rect x="970" y="255" width="78" height="95"/><path d="M958 255 L1009 222 L1060 255 Z" fill="#5b6f62"/><rect x="1090" y="240" width="48" height="110"/><path d="M1076 240 L1114 210 L1152 240 Z" fill="#556859"/><path d="M1086 260 L1114 238 L1142 260 Z" fill="#556859"/><path d="M1096 280 L1114 266 L1132 280 Z" fill="#556859"/><rect x="1180" y="250" width="84" height="100"/><rect x="1300" y="265" width="64" height="85"/><path d="M1288 265 L1332 235 L1376 265 Z" fill="#5b6f62"/>
         </g>
-
         <g fill="#f7d58a" opacity="0.85">
-          <rect x="50" y="245" width="6" height="8"/><rect x="62" y="245" width="6" height="8"/><rect x="74" y="245" width="6" height="8"/>
-          <rect x="50" y="262" width="6" height="8"/><rect x="62" y="262" width="6" height="8"/>
-          <rect x="104" y="225" width="6" height="8"/><rect x="116" y="225" width="6" height="8"/>
-          <rect x="104" y="242" width="6" height="8"/>
-          <rect x="162" y="258" width="6" height="8"/><rect x="174" y="258" width="6" height="8"/><rect x="186" y="258" width="6" height="8"/>
-          <rect x="230" y="215" width="6" height="8"/><rect x="242" y="215" width="6" height="8"/>
-          <rect x="230" y="232" width="6" height="8"/>
-          <rect x="290" y="250" width="6" height="8"/><rect x="302" y="250" width="6" height="8"/><rect x="314" y="250" width="6" height="8"/>
-          <rect x="370" y="228" width="6" height="8"/><rect x="382" y="228" width="6" height="8"/>
-          <rect x="430" y="255" width="6" height="8"/><rect x="442" y="255" width="6" height="8"/>
-          <rect x="500" y="220" width="6" height="8"/><rect x="512" y="220" width="6" height="8"/>
-          <rect x="570" y="262" width="6" height="8"/><rect x="582" y="262" width="6" height="8"/><rect x="594" y="262" width="6" height="8"/>
-          <rect x="650" y="238" width="6" height="8"/><rect x="662" y="238" width="6" height="8"/>
-          <rect x="710" y="228" width="6" height="8"/><rect x="722" y="228" width="6" height="8"/>
-          <rect x="770" y="252" width="6" height="8"/><rect x="782" y="252" width="6" height="8"/><rect x="794" y="252" width="6" height="8"/>
-          <rect x="850" y="218" width="6" height="8"/><rect x="862" y="218" width="6" height="8"/>
-          <rect x="910" y="248" width="6" height="8"/><rect x="922" y="248" width="6" height="8"/>
-          <rect x="970" y="235" width="6" height="8"/><rect x="982" y="235" width="6" height="8"/>
-          <rect x="1040" y="258" width="6" height="8"/><rect x="1052" y="258" width="6" height="8"/>
-          <rect x="1100" y="225" width="6" height="8"/><rect x="1112" y="225" width="6" height="8"/>
-          <rect x="1160" y="255" width="6" height="8"/><rect x="1172" y="255" width="6" height="8"/><rect x="1184" y="255" width="6" height="8"/>
-          <rect x="1230" y="235" width="6" height="8"/><rect x="1242" y="235" width="6" height="8"/>
-          <rect x="1290" y="262" width="6" height="8"/><rect x="1302" y="262" width="6" height="8"/>
-          <rect x="1350" y="228" width="6" height="8"/><rect x="1362" y="228" width="6" height="8"/>
-          <rect x="1410" y="255" width="6" height="8"/><rect x="1422" y="255" width="6" height="8"/>
+          <rect x="50" y="245" width="6" height="8"/><rect x="62" y="245" width="6" height="8"/><rect x="74" y="245" width="6" height="8"/><rect x="50" y="262" width="6" height="8"/><rect x="62" y="262" width="6" height="8"/><rect x="104" y="225" width="6" height="8"/><rect x="116" y="225" width="6" height="8"/><rect x="104" y="242" width="6" height="8"/><rect x="162" y="258" width="6" height="8"/><rect x="174" y="258" width="6" height="8"/><rect x="186" y="258" width="6" height="8"/><rect x="230" y="215" width="6" height="8"/><rect x="242" y="215" width="6" height="8"/><rect x="230" y="232" width="6" height="8"/><rect x="290" y="250" width="6" height="8"/><rect x="302" y="250" width="6" height="8"/><rect x="314" y="250" width="6" height="8"/><rect x="370" y="228" width="6" height="8"/><rect x="382" y="228" width="6" height="8"/><rect x="430" y="255" width="6" height="8"/><rect x="442" y="255" width="6" height="8"/><rect x="500" y="220" width="6" height="8"/><rect x="512" y="220" width="6" height="8"/><rect x="570" y="262" width="6" height="8"/><rect x="582" y="262" width="6" height="8"/><rect x="594" y="262" width="6" height="8"/><rect x="650" y="238" width="6" height="8"/><rect x="662" y="238" width="6" height="8"/><rect x="710" y="228" width="6" height="8"/><rect x="722" y="228" width="6" height="8"/><rect x="770" y="252" width="6" height="8"/><rect x="782" y="252" width="6" height="8"/><rect x="794" y="252" width="6" height="8"/><rect x="850" y="218" width="6" height="8"/><rect x="862" y="218" width="6" height="8"/><rect x="910" y="248" width="6" height="8"/><rect x="922" y="248" width="6" height="8"/><rect x="970" y="235" width="6" height="8"/><rect x="982" y="235" width="6" height="8"/><rect x="1040" y="258" width="6" height="8"/><rect x="1052" y="258" width="6" height="8"/><rect x="1100" y="225" width="6" height="8"/><rect x="1112" y="225" width="6" height="8"/><rect x="1160" y="255" width="6" height="8"/><rect x="1172" y="255" width="6" height="8"/><rect x="1184" y="255" width="6" height="8"/><rect x="1230" y="235" width="6" height="8"/><rect x="1242" y="235" width="6" height="8"/><rect x="1290" y="262" width="6" height="8"/><rect x="1302" y="262" width="6" height="8"/><rect x="1350" y="228" width="6" height="8"/><rect x="1362" y="228" width="6" height="8"/><rect x="1410" y="255" width="6" height="8"/><rect x="1422" y="255" width="6" height="8"/>
         </g>
-
-        <rect x="0" y="330" width="1440" height="18" fill="#b9b09c"/>
-        <rect x="0" y="330" width="1440" height="3" fill="#8a7f6a" opacity="0.6"/>
-        <rect x="0" y="348" width="1440" height="72" fill="url(#roadGrad)"/>
-
+        <rect x="0" y="330" width="1440" height="18" fill="#b9b09c"/><rect x="0" y="330" width="1440" height="3" fill="#8a7f6a" opacity="0.6"/><rect x="0" y="348" width="1440" height="72" fill="url(#roadGrad)"/>
         <g fill="#f5f1e6" opacity="0.85">
-          <rect x="0" y="382" width="60" height="3" rx="1.5"/>
-          <rect x="120" y="382" width="60" height="3" rx="1.5"/>
-          <rect x="240" y="382" width="60" height="3" rx="1.5"/>
-          <rect x="360" y="382" width="60" height="3" rx="1.5"/>
-          <rect x="480" y="382" width="60" height="3" rx="1.5"/>
-          <rect x="600" y="382" width="60" height="3" rx="1.5"/>
-          <rect x="720" y="382" width="60" height="3" rx="1.5"/>
-          <rect x="840" y="382" width="60" height="3" rx="1.5"/>
-          <rect x="960" y="382" width="60" height="3" rx="1.5"/>
-          <rect x="1080" y="382" width="60" height="3" rx="1.5"/>
-          <rect x="1200" y="382" width="60" height="3" rx="1.5"/>
-          <rect x="1320" y="382" width="60" height="3" rx="1.5"/>
+          <rect x="0" y="382" width="60" height="3" rx="1.5"/><rect x="120" y="382" width="60" height="3" rx="1.5"/><rect x="240" y="382" width="60" height="3" rx="1.5"/><rect x="360" y="382" width="60" height="3" rx="1.5"/><rect x="480" y="382" width="60" height="3" rx="1.5"/><rect x="600" y="382" width="60" height="3" rx="1.5"/><rect x="720" y="382" width="60" height="3" rx="1.5"/><rect x="840" y="382" width="60" height="3" rx="1.5"/><rect x="960" y="382" width="60" height="3" rx="1.5"/><rect x="1080" y="382" width="60" height="3" rx="1.5"/><rect x="1200" y="382" width="60" height="3" rx="1.5"/><rect x="1320" y="382" width="60" height="3" rx="1.5"/>
         </g>
-        <rect x="0" y="374" width="1440" height="2" fill="#f0b429" opacity="0.55"/>
-        <rect x="0" y="378" width="1440" height="2" fill="#f0b429" opacity="0.55"/>
-
-        <g>
-          <rect x="60" y="300" width="3" height="48" fill="#3a3a36"/>
-          <circle cx="61.5" cy="296" r="6" fill="#f7d58a"/>
-          <circle cx="61.5" cy="296" r="10" fill="#f7d58a" opacity="0.25"/>
-        </g>
-        <g>
-          <rect x="1376" y="300" width="3" height="48" fill="#3a3a36"/>
-          <circle cx="1377.5" cy="296" r="6" fill="#f7d58a"/>
-          <circle cx="1377.5" cy="296" r="10" fill="#f7d58a" opacity="0.25"/>
-        </g>
-
-        <!-- Седан: слева направо (дальняя полоса) -->
+        <rect x="0" y="374" width="1440" height="2" fill="#f0b429" opacity="0.55"/><rect x="0" y="378" width="1440" height="2" fill="#f0b429" opacity="0.55"/>
+        <g><rect x="60" y="300" width="3" height="48" fill="#3a3a36"/><circle cx="61.5" cy="296" r="6" fill="#f7d58a"/><circle cx="61.5" cy="296" r="10" fill="#f7d58a" opacity="0.25"/></g>
+        <g><rect x="1376" y="300" width="3" height="48" fill="#3a3a36"/><circle cx="1377.5" cy="296" r="6" fill="#f7d58a"/><circle cx="1377.5" cy="296" r="10" fill="#f7d58a" opacity="0.25"/></g>
         <g class="car car-sedan" transform="translate(-200 0)">
-          <ellipse cx="0" cy="360" rx="72" ry="5" fill="#000" opacity="0.3"/>
-          <path d="M-70 348 L-70 336 Q-70 328 -60 328 L-30 328 L-16 314 Q-12 308 0 308 L34 308 Q46 308 52 316 L64 328 L74 328 Q82 328 82 336 L82 348 Z" fill="url(#carBody)"/>
-          <path d="M-24 326 L-12 314 Q-9 310 0 310 L30 310 Q38 310 42 315 L52 326 Z" fill="#cfe6f2" opacity="0.9"/>
-          <line x1="14" y1="310" x2="14" y2="326" stroke="#7a1f18" stroke-width="2"/>
-          <rect x="72" y="334" width="10" height="6" rx="2" fill="#fff2c4"/>
-          <rect x="-70" y="334" width="6" height="6" rx="2" fill="#ff6b5e"/>
-          <g class="wheel wheel-back">
-            <circle cx="-38" cy="348" r="13" fill="#1a1a18"/>
-            <circle cx="-38" cy="348" r="5" fill="#9a9a92"/>
-            <line x1="-38" y1="337" x2="-38" y2="359" stroke="#555" stroke-width="1.5"/>
-            <line x1="-49" y1="348" x2="-27" y2="348" stroke="#555" stroke-width="1.5"/>
-          </g>
-          <g class="wheel wheel-front">
-            <circle cx="50" cy="348" r="13" fill="#1a1a18"/>
-            <circle cx="50" cy="348" r="5" fill="#9a9a92"/>
-            <line x1="50" y1="337" x2="50" y2="359" stroke="#555" stroke-width="1.5"/>
-            <line x1="39" y1="348" x2="61" y2="348" stroke="#555" stroke-width="1.5"/>
-          </g>
+          <ellipse cx="0" cy="360" rx="72" ry="5" fill="#000" opacity="0.3"/><path d="M-70 348 L-70 336 Q-70 328 -60 328 L-30 328 L-16 314 Q-12 308 0 308 L34 308 Q46 308 52 316 L64 328 L74 328 Q82 328 82 336 L82 348 Z" fill="url(#carBody)"/><path d="M-24 326 L-12 314 Q-9 310 0 310 L30 310 Q38 310 42 315 L52 326 Z" fill="#cfe6f2" opacity="0.9"/><line x1="14" y1="310" x2="14" y2="326" stroke="#7a1f18" stroke-width="2"/><rect x="72" y="334" width="10" height="6" rx="2" fill="#fff2c4"/><rect x="-70" y="334" width="6" height="6" rx="2" fill="#ff6b5e"/><g class="wheel wheel-back"><circle cx="-38" cy="348" r="13" fill="#1a1a18"/><circle cx="-38" cy="348" r="5" fill="#9a9a92"/><line x1="-38" y1="337" x2="-38" y2="359" stroke="#555" stroke-width="1.5"/><line x1="-49" y1="348" x2="-27" y2="348" stroke="#555" stroke-width="1.5"/></g><g class="wheel wheel-front"><circle cx="50" cy="348" r="13" fill="#1a1a18"/><circle cx="50" cy="348" r="5" fill="#9a9a92"/><line x1="50" y1="337" x2="50" y2="359" stroke="#555" stroke-width="1.5"/><line x1="39" y1="348" x2="61" y2="348" stroke="#555" stroke-width="1.5"/></g>
         </g>
-
-        <!-- Кроссовер: справа налево (ближняя полоса) -->
         <g class="car car-suv" transform="translate(1640 0)">
-          <ellipse cx="0" cy="408" rx="78" ry="5" fill="#000" opacity="0.3"/>
-          <path d="M-78 396 L-78 380 Q-78 370 -66 370 L-40 370 L-30 352 Q-24 344 -10 344 L28 344 Q42 344 50 354 L60 370 L72 370 Q82 370 82 380 L82 396 Z" fill="url(#suvBody)"/>
-          <path d="M-36 368 L-28 352 Q-24 346 -12 346 L26 346 Q38 346 44 354 L52 368 Z" fill="#cfe6f2" opacity="0.9"/>
-          <line x1="6" y1="346" x2="6" y2="368" stroke="#1a3f2e" stroke-width="2"/>
-          <rect x="72" y="382" width="10" height="6" rx="2" fill="#fff2c4"/>
-          <rect x="-78" y="382" width="6" height="6" rx="2" fill="#ff6b5e"/>
-          <rect x="-30" y="340" width="60" height="4" rx="2" fill="#1a3f2e"/>
-          <g class="wheel wheel-back">
-            <circle cx="-44" cy="396" r="15" fill="#1a1a18"/>
-            <circle cx="-44" cy="396" r="6" fill="#9a9a92"/>
-            <line x1="-44" y1="384" x2="-44" y2="408" stroke="#555" stroke-width="1.5"/>
-            <line x1="-56" y1="396" x2="-32" y2="396" stroke="#555" stroke-width="1.5"/>
-          </g>
-          <g class="wheel wheel-front">
-            <circle cx="52" cy="396" r="15" fill="#1a1a18"/>
-            <circle cx="52" cy="396" r="6" fill="#9a9a92"/>
-            <line x1="52" y1="384" x2="52" y2="408" stroke="#555" stroke-width="1.5"/>
-            <line x1="40" y1="396" x2="64" y2="396" stroke="#555" stroke-width="1.5"/>
-          </g>
+          <ellipse cx="0" cy="408" rx="78" ry="5" fill="#000" opacity="0.3"/><path d="M-78 396 L-78 380 Q-78 370 -66 370 L-40 370 L-30 352 Q-24 344 -10 344 L28 344 Q42 344 50 354 L60 370 L72 370 Q82 370 82 380 L82 396 Z" fill="url(#suvBody)"/><path d="M-36 368 L-28 352 Q-24 346 -12 346 L26 346 Q38 346 44 354 L52 368 Z" fill="#cfe6f2" opacity="0.9"/><line x1="6" y1="346" x2="6" y2="368" stroke="#1a3f2e" stroke-width="2"/><rect x="72" y="382" width="10" height="6" rx="2" fill="#fff2c4"/><rect x="-78" y="382" width="6" height="6" rx="2" fill="#ff6b5e"/><rect x="-30" y="340" width="60" height="4" rx="2" fill="#1a3f2e"/><g class="wheel wheel-back"><circle cx="-44" cy="396" r="15" fill="#1a1a18"/><circle cx="-44" cy="396" r="6" fill="#9a9a92"/><line x1="-44" y1="384" x2="-44" y2="408" stroke="#555" stroke-width="1.5"/><line x1="-56" y1="396" x2="-32" y2="396" stroke="#555" stroke-width="1.5"/></g><g class="wheel wheel-front"><circle cx="52" cy="396" r="15" fill="#1a1a18"/><circle cx="52" cy="396" r="6" fill="#9a9a92"/><line x1="52" y1="384" x2="52" y2="408" stroke="#555" stroke-width="1.5"/><line x1="40" y1="396" x2="64" y2="396" stroke="#555" stroke-width="1.5"/></g>
         </g>
       </svg>
     </section>
 
+    <!-- Направления -->
     <section class="section directions" id="directions">
       <div class="scroll-label scroll-label--accent" aria-hidden="true">方向 · 日本 · 中国</div>
       <div class="container">
@@ -289,6 +113,7 @@
       </div>
     </section>
 
+    <!-- Принципы -->
     <section class="section principles" id="about">
       <div class="scroll-label" aria-hidden="true">会社 · 信頼</div>
       <div class="container principles-layout">
@@ -302,14 +127,16 @@
       </div>
     </section>
 
+    <!-- Блок цены -->
     <section class="section price-band">
       <div class="scroll-label" aria-hidden="true">料金 · 明確</div>
       <div class="container price-layout">
-        <div><span class="section-index">03 / УСЛОВИЯ</span><h2>Комиссия известна<br>заранее.</h2><p>Стоимость автомобиля, доставки и обязательных платежей зависит от конкретного запроса. Не подменяем индивидуальный расчёт обещанием фиксированной цены «под ключ».</p></div>
+        <div><span class="section-index" style="color:var(--gold)">03 / УСЛОВИЯ</span><h2>Комиссия известна<br>заранее.</h2><p>Стоимость автомобиля, доставки и обязательных платежей зависит от конкретного запроса. Не подменяем индивидуальный расчёт обещанием фиксированной цены «под ключ».</p></div>
         <div class="price-number"><span>КОМИССИЯ АВТОСАИ</span><strong>50 000 <small>₽</small></strong><a class="button button-light" href="calculator.html">Открыть калькулятор <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
 
+    <!-- Процесс -->
     <section class="section process" id="process">
       <div class="scroll-label scroll-label--gold" aria-hidden="true">工程 · 四段</div>
       <div class="container">
@@ -323,7 +150,7 @@
       </div>
     </section>
 
-    <!-- Пять шагов к авто (карточки) -->
+    <!-- 5 шагов -->
     <section class="section steps-section" id="steps">
       <div class="scroll-label scroll-label--jade" aria-hidden="true">流れ · 五段</div>
       <div class="container">
@@ -331,54 +158,32 @@
           <span class="section-index">05 / КАК МЫ РАБОТАЕМ</span>
           <h2>Пять шагов<br>к вашему авто.</h2>
         </div>
-
         <div class="steps-grid">
-          <!-- 1. Заявка -->
           <article class="step-card">
-            <div class="step-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1l-2.3 2.2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-            </div>
+            <div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .7-.2 1l-2.3 2.2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></div>
             <h3>ЗАЯВКА</h3>
             <p>Чтобы привезти авто из Японии под заказ — оставьте заявку нашему менеджеру, и он подберёт подходящие варианты с конечными ценами во Владивостоке.</p>
           </article>
-
-          <!-- 2. Договор -->
           <article class="step-card">
-            <div class="step-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="m8.5 12.5 2.5 2.5 4.5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
+            <div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="m8.5 12.5 2.5 2.5 4.5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <h3>ЗАКЛЮЧЕНИЕ<br>ДОГОВОРА</h3>
             <p>Договор — ваша гарантия: фиксируем критерии поиска и конечную стоимость авто под полную пошлину во Владивостоке.</p>
           </article>
-
-          <!-- 3. Покупка -->
           <article class="step-card">
-            <div class="step-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="2" stroke="currentColor" stroke-width="2"/><path d="M2 10h20" stroke="currentColor" stroke-width="2"/></svg>
-            </div>
+            <div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="2" y="6" width="20" height="12" rx="2" stroke="currentColor" stroke-width="2"/><path d="M2 10h20" stroke="currentColor" stroke-width="2"/></svg></div>
             <h3>ПОКУПКА</h3>
             <p>Ежедневно отбираем лоты под ваш заказ по бюджету и критериям на аукционах Японии.</p>
           </article>
-
-          <!-- 4. Оплата и доставка -->
           <article class="step-card">
-            <div class="step-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><path d="M3 17h18M5 17l1.5-5.5a2 2 0 0 1 1.9-1.5h7.2a2 2 0 0 1 1.9 1.5L19 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17" r="2" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="17" r="2" stroke="currentColor" stroke-width="2"/><path d="M9 10V7m6 3V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </div>
+            <div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 17h18M5 17l1.5-5.5a2 2 0 0 1 1.9-1.5h7.2a2 2 0 0 1 1.9 1.5L19 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="17" r="2" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="17" r="2" stroke="currentColor" stroke-width="2"/><path d="M9 10V7m6 3V7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
             <h3>ОПЛАТА И ДОСТАВКА</h3>
             <p>Оплата инвойса — и доставка в РФ (Владивосток) за 2–3 недели. Оформление и выдача «под ключ».</p>
           </article>
-
-          <!-- 5. Оформление -->
           <article class="step-card">
-            <div class="step-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M7 9h10M7 13h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            </div>
+            <div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="M7 9h10M7 13h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
             <h3>ОФОРМЛЕНИЕ И<br>ОТПРАВКА</h3>
             <p>Получаем СБКТС и ЭПТС, оплачиваем госпошлину и отправляем автомобиль в ваш город — «под ключ».</p>
           </article>
-
-          <!-- CTA-блок (на всю ширину сетки) -->
           <article class="step-card step-card--cta">
             <div>
               <h3>Авто из Японии<br>под заказ</h3>
@@ -393,6 +198,7 @@
       </div>
     </section>
 
+    <!-- Калькулятор превью -->
     <section class="section calculator-preview">
       <div class="scroll-label scroll-label--jade" aria-hidden="true">計算 · 予算</div>
       <div class="container preview-layout">
@@ -404,6 +210,7 @@
       </div>
     </section>
 
+    <!-- Заявка -->
     <section class="section request-section" id="request">
       <div class="scroll-label scroll-label--accent" aria-hidden="true">連絡 · 依頼</div>
       <div class="container request-layout">
@@ -419,6 +226,7 @@
       </div>
     </section>
 
+    <!-- FAQ Аукционы -->
     <section class="section auction-faq" id="auction-faq">
       <div class="scroll-label" aria-hidden="true">鑑定 · 目利</div>
       <div class="container">
@@ -433,6 +241,7 @@
       </div>
     </section>
 
+    <!-- Контакты -->
     <section class="contacts-strip" id="contacts"><div class="container contacts-inner"><span>ПРЕДПОЧИТАЕТЕ ОБСУДИТЬ ЛИЧНО?</span><div><a href="tel:+79940160746">Менеджер<br><strong>8 994 016-07-46</strong></a><a href="tel:+79940150069">Директор<br><strong>8 994 015-00-69</strong></a></div><div class="contacts-schedule"><p class="schedule-line">Пн–Пт: 9:00–19:00 (Владивосток)</p><p class="schedule-line">По срочным вопросам — WhatsApp</p></div><div class="contacts-links"><a class="text-link" href="https://go.2gis.com/XMy2j" target="_blank" rel="noopener noreferrer">Мы в 2ГИС ↗</a><a class="text-link" href="https://wa.me/79940160746" target="_blank" rel="noopener noreferrer">Написать в WhatsApp ↗</a></div></div></section>
   </main>
   <div id="site-footer"></div>
