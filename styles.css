@@ -364,6 +364,103 @@ input::placeholder{color:#898b85}
   .scroll-label::before,.scroll-label::after{transition:none;transform:scaleY(1)}
 }
 
+/* ===== Городская сцена с машинами (день) ===== */
+.city-scene {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #cfe6f2;
+}
+.city-svg {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 32vw, 420px);
+}
+
+/* Облака — медленно плывут по небу */
+.city-scene .cloud {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.city-scene .cloud-1 {
+  animation: cloudDrift 90s linear infinite;
+}
+.city-scene .cloud-2 {
+  animation: cloudDrift 120s linear infinite;
+  animation-delay: -30s;
+}
+.city-scene .cloud-3 {
+  animation: cloudDrift 70s linear infinite reverse;
+  animation-delay: -15s;
+}
+.city-scene .cloud-4 {
+  animation: cloudDrift 140s linear infinite;
+  animation-delay: -60s;
+}
+@keyframes cloudDrift {
+  from { transform: translateX(-120px); }
+  to   { transform: translateX(1560px); }
+}
+
+/* Машины */
+.city-scene .car { will-change: transform; }
+
+/* Седан: слева направо (дальняя полоса) */
+.city-scene .car-sedan {
+  animation: carDriveRight 16s linear infinite;
+}
+@keyframes carDriveRight {
+  from { transform: translate(-200px, 0); }
+  to   { transform: translate(1640px, 0); }
+}
+
+/* Кроссовер: справа налево (ближняя полоса) */
+.city-scene .car-suv {
+  animation: carDriveLeft 19s linear infinite;
+}
+@keyframes carDriveLeft {
+  from { transform: translate(1640px, 0); }
+  to   { transform: translate(-220px, 0); }
+}
+
+/* Колёса крутятся */
+.city-scene .wheel {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: wheelSpin 0.9s linear infinite;
+}
+.city-scene .car-suv .wheel {
+  animation-direction: reverse;
+}
+@keyframes wheelSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Уважение к prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .city-scene .car-sedan {
+    animation: none;
+    transform: translate(620px, 0);
+  }
+  .city-scene .car-suv {
+    animation: none;
+    transform: translate(760px, 0);
+  }
+  .city-scene .wheel { animation: none; }
+  .city-scene .cloud { animation: none; }
+  .city-scene .cloud-1 { transform: translate(120px, 40px); }
+  .city-scene .cloud-2 { transform: translate(900px, 70px); }
+  .city-scene .cloud-3 { transform: translate(400px, 100px); }
+  .city-scene .cloud-4 { transform: translate(1200px, 50px); }
+}
+
+@media (max-width: 580px) {
+  .city-svg { height: 220px; }
+}
+
 @media(max-width:1100px){
   .container{width:min(100% - 48px,1240px)}
   .main-nav{gap:14px}
