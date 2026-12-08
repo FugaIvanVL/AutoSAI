@@ -1,33 +1,89 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f4f7">
   <meta name="description" content="Услуги АвтоСАИ: подбор и привоз автомобиля из Японии и Китая. Комиссия компании — 50 000 ₽.">
   <title>Услуги и цены — АвтоСАИ</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700;900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-theme="japan">
   <a class="skip-link" href="#main">Перейти к содержимому</a>
   <header class="site-header"><div class="header-inner container">
     <a class="brand" href="index.html" aria-label="АвтоСАИ — главная"><span class="brand-mark" aria-hidden="true"><span></span></span><span>АВТО<span class="brand-light">САИ</span><small>Япония · Китай</small></span></a>
-    <nav class="main-nav" aria-label="Основная навигация"><a href="services.html" aria-current="page">Услуги и цены</a><a href="catalog.html">Автомобили</a><a href="calculator.html">Калькулятор</a><a href="index.html#about">О компании</a><a href="index.html#contacts">Контакты</a></nav>
+    <nav class="main-nav" aria-label="Основная навигация"><a href="services.html" aria-current="page">Услуги и цены</a><a href="catalog.html">Автомобили</a><a href="calculator.html">Калькулятор</a><a href="auction.html">Аукционные листы</a><a href="index.html#about">О компании</a><a href="index.html#contacts">Контакты</a></nav>
+    <div class="theme-switch" role="group" aria-label="Стиль сайта">
+      <button type="button" data-theme-set="japan" aria-pressed="true">JP</button>
+      <button type="button" data-theme-set="china" aria-pressed="false">CN</button>
+      <button type="button" data-theme-set="night" aria-pressed="false">Night</button>
+    </div>
     <a class="header-contact" href="tel:+79940160746">8 994 016-07-46 <span>Менеджер ↗</span></a>
     <button class="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
-  </div><nav class="mobile-nav" id="mobile-menu" aria-label="Мобильная навигация"><a href="services.html">Услуги и цены</a><a href="catalog.html">Автомобили</a><a href="calculator.html">Калькулятор</a><a href="index.html#about">О компании</a><a href="index.html#contacts">Контакты</a><a href="tel:+79940160746">Позвонить менеджеру</a></nav></header>
+  </div><nav class="mobile-nav" id="mobile-menu" aria-label="Мобильная навигация"><a href="services.html">Услуги и цены</a><a href="catalog.html">Автомобили</a><a href="calculator.html">Калькулятор</a><a href="auction.html">Аукционные листы</a><a href="index.html#about">О компании</a><a href="index.html#contacts">Контакты</a><a href="tel:+79940160746">Позвонить менеджеру</a></nav></header>
   <main id="main">
-    <!-- 09: Услуги и цены -->
-    <section class="page-intro container"><span class="section-index">АВТОСАИ / УСЛУГИ И ЦЕНЫ</span><h1>Покупка автомобиля.<br><em>Без догадок о процессе.</em></h1><p>Работаем с запросами на привоз автомобилей из Японии и Китая. Обсуждаем условия до покупки и фиксируем их в договоре.</p></section>
-    <section class="section service-section" id="japan"><div class="container service-layout"><div class="service-symbol japan-symbol" aria-hidden="true"><span>日本</span><small>01 / JAPAN</small></div><div class="service-copy"><span class="section-index">01 / НАПРАВЛЕНИЕ</span><h2>Авто из Японии</h2><p>Расскажите, какой автомобиль рассматриваете и на какой бюджет ориентируетесь. Менеджер обсудит подбор, возможные варианты и этапы привоза.</p><a class="text-link" href="index.html#request">Оставить запрос ↗</a></div></div></section>
-    <section class="section service-section alternate" id="china"><div class="container service-layout"><div class="service-symbol china-symbol" aria-hidden="true"><span>中国</span><small>02 / CHINA</small></div><div class="service-copy"><span class="section-index">02 / НАПРАВЛЕНИЕ</span><h2>Авто из Китая</h2><p>Поможем начать поиск автомобиля под ваши требования. Условия покупки, доставки и расчёт расходов согласуем для выбранного варианта.</p><a class="text-link" href="index.html#request">Оставить запрос ↗</a></div></div></section>
-    <section class="section terms-section"><div class="container terms-layout"><div><span class="section-index">03 / ФИНАНСЫ</span><h2>Что входит<br>в бюджет?</h2><p>Итоговая сумма зависит от автомобиля и маршрута. Предварительный расчёт помогает определить диапазон, но не заменяет расчёт по конкретной машине.</p></div><div class="terms-list"><div><span>01</span><strong>Стоимость автомобиля</strong><small>Зависит от выбранного варианта</small></div><div><span>02</span><strong>Доставка и связанные расходы</strong><small>Рассчитываются по маршруту</small></div><div><span>03</span><strong>Обязательные платежи и оформление</strong><small>Уточняются индивидуально</small></div><div class="term-accent"><span>04</span><strong>Комиссия АвтоСАИ</strong><small>50 000 ₽</small></div></div></div></section>
-    <section class="section service-cta"><div class="container"><span class="section-index">04 / ДАЛЬШЕ</span><h2>Начнём с вашего запроса.</h2><p>Напишите менеджеру: страна, марка или тип автомобиля и планируемый бюджет. Обсудим следующий шаг без обязательства покупать.</p><div class="hero-actions"><a class="button button-dark" href="index.html#request">Описать автомобиль ↗</a><a class="text-link" href="calculator.html">Открыть калькулятор ↗</a></div></div></section>
+    <section class="page-intro container">
+      <span class="section-index">АВТОСАИ / УСЛУГИ И ЦЕНЫ</span>
+      <h1 class="brush-title">Покупка автомобиля.<br><em>Без догадок о процессе.</em></h1>
+      <p>Работаем с запросами на привоз автомобилей из Японии и Китая. Обсуждаем условия до покупки и фиксируем их в договоре.</p>
+    </section>
+    <section class="section service-section" id="japan">
+      <div class="scroll-label scroll-label--accent" aria-hidden="true">日本 · 輸入</div>
+      <div class="container service-layout">
+        <div class="service-symbol japan-symbol" aria-hidden="true"><span>日本</span><small>01 / JAPAN</small></div>
+        <div class="service-copy">
+          <span class="section-index">01 / НАПРАВЛЕНИЕ</span>
+          <h2 class="brush-title">Авто из Японии</h2>
+          <p>Расскажите, какой автомобиль рассматриваете и на какой бюджет ориентируетесь. Менеджер обсудит подбор, возможные варианты и этапы привоза.</p>
+          <a class="text-link" href="index.html#request">Оставить запрос ↗</a>
+        </div>
+      </div>
+    </section>
+    <section class="section service-section alternate" id="china">
+      <div class="scroll-label scroll-label--gold" aria-hidden="true">中国 · 輸入</div>
+      <div class="container service-layout">
+        <div class="service-symbol china-symbol" aria-hidden="true"><span>中国</span><small>02 / CHINA</small></div>
+        <div class="service-copy">
+          <span class="section-index">02 / НАПРАВЛЕНИЕ</span>
+          <h2 class="brush-title">Авто из Китая</h2>
+          <p>Поможем начать поиск автомобиля под ваши требования. Условия покупки, доставки и расчёт расходов согласуем для выбранного варианта.</p>
+          <a class="text-link" href="index.html#request">Оставить запрос ↗</a>
+        </div>
+      </div>
+    </section>
+    <section class="section terms-section">
+      <div class="scroll-label" aria-hidden="true">費用 · 内訳</div>
+      <div class="container terms-layout">
+        <div>
+          <span class="section-index">03 / ФИНАНСЫ</span>
+          <h2 class="brush-title">Что входит<br>в бюджет?</h2>
+          <p>Итоговая сумма зависит от автомобиля и маршрута. Предварительный расчёт помогает определить диапазон, но не заменяет расчёт по конкретной машине.</p>
+        </div>
+        <div class="terms-list">
+          <div><span>01</span><strong>Стоимость автомобиля</strong><small>Зависит от выбранного варианта</small></div>
+          <div><span>02</span><strong>Доставка и связанные расходы</strong><small>Рассчитываются по маршруту</small></div>
+          <div><span>03</span><strong>Обязательные платежи и оформление</strong><small>Уточняются индивидуально</small></div>
+          <div class="term-accent"><span>04</span><strong>Комиссия АвтоСАИ</strong><small>50 000 ₽</small></div>
+        </div>
+      </div>
+    </section>
+    <section class="section service-cta">
+      <div class="scroll-label scroll-label--jade" aria-hidden="true">次 · 段階</div>
+      <div class="container">
+        <span class="section-index">04 / ДАЛЬШЕ</span>
+        <h2 class="brush-title">Начнём с вашего запроса.</h2>
+        <p>Напишите менеджеру: страна, марка или тип автомобиля и планируемый бюджет. Обсудим следующий шаг без обязательства покупать.</p>
+        <div class="hero-actions"><a class="button button-dark" href="index.html#request">Описать автомобиль ↗</a><a class="text-link" href="calculator.html">Открыть калькулятор ↗</a></div>
+      </div>
+    </section>
   </main>
   <footer class="site-footer"><div class="container footer-grid">
     <div><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span></span><span>АВТО<span class="brand-light">САИ</span><small>Япония · Китай</small></span></a><p>Автомобили из Японии и Китая под заказ. Работаем по договору.</p></div>
-    <div><h3>НАВИГАЦИЯ</h3><a href="services.html">Услуги и цены</a><a href="catalog.html">Автомобили</a><a href="calculator.html">Калькулятор</a><a href="index.html#about">О компании</a></div>
-    <div><h3>СВЯЗЬ</h3><a href="tel:+79940160746">Менеджер: 8 994 016-07-46</a><a href="tel:+79940150069">Директор: 8 994 015-00-69</a><a href="https://wa.me/79940160746" target="_blank" rel="noopener noreferrer">WhatsApp менеджера ↗</a></div>
+    <div><h3>НАВИГАЦИЯ</h3><a href="services.html">Услуги и цены</a><a href="catalog.html">Автомобили</a><a href="calculator.html">Калькулятор</a><a href="auction.html">Аукционные листы</a><a href="index.html#about">О компании</a></div>
+    <div><h3>СВЯЗЬ</h3><a href="tel:+79940160746">Менеджер: 8 994 016-07-46</a><a href="tel:+79940150069">Директор: 8 994 015-00-69</a><a href="https://wa.me/79940160746" target="_blank" rel="noopener noreferrer">WhatsApp менеджера ↗</a><a href="https://go.2gis.com/XMy2j" target="_blank" rel="noopener noreferrer">Мы в 2ГИС ↗</a><p class="footer-schedule">Пн–Пт: 9:00–19:00 (Владивосток)<br>Срочные вопросы — в WhatsApp</p></div>
     <div><h3>ИНФОРМАЦИЯ</h3><a href="privacy.html">Персональные данные</a><p class="footer-disclaimer">Расчёты на сайте предварительные и не являются публичной офертой.</p></div>
   </div><div class="container footer-bottom"><span>© <span data-year>2026</span> АвтоСАИ</span><span>ЯПОНИЯ → КИТАЙ → РОССИЯ</span></div></footer>
   <script src="script.js"></script>
