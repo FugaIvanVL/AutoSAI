@@ -170,11 +170,40 @@
     const form = document.querySelector("#car-calculator");
     if (!form) return;
 
+    // Расходы по стране (в валюте страны)
+    const COUNTRY_EXPENSES = {
+      japan: { amount: 130000, currency: "JPY", label: "Расходы по Японии" },
+      china: { amount: 8000, currency: "CNY", label: "Расходы по Китаю" }
+    };
+
+    const countrySelect = form.elements.country;
+    const currencySelect = form.elements.currency;
+    const expensesNode = document.getElementById("country-expenses");
+
+    const updateCountryUi = () => {
+      const country = countrySelect.value;
+      const exp = COUNTRY_EXPENSES[country];
+      if (!exp || !expensesNode) return;
+
+      currencySelect.value = exp.currency;
+
+      const fmt = new Intl.NumberFormat("ru-RU").format(exp.amount);
+      if (country === "japan") {
+        expensesNode.innerHTML = `${exp.label}: <strong>${fmt} йен</strong><span class="star">*</span>
+          <small>* Усреднённая стоимость. Зависит от удалённости аукциона от порта.</small>`;
+      } else {
+        expensesNode.innerHTML = `${exp.label}: <strong>${fmt} юаней</strong>
+          <small>Фиксированная стоимость по направлению.</small>`;
+      }
+    };
+
+    countrySelect.addEventListener("change", updateCountryUi);
+    updateCountryUi();
+
     const getRates = () => {
       if (window.CBR_RATES && window.CBR_RATES.JPY && window.CBR_RATES.CNY && window.CBR_RATES.EUR) {
         return { JPY: window.CBR_RATES.JPY, CNY: window.CBR_RATES.CNY, EUR: window.CBR_RATES.EUR };
       }
-      // Резервные курсы (если ЦБ не ответил)
       return { JPY: 0.518, CNY: 11.50, EUR: 98.00 };
     };
 
@@ -239,19 +268,26 @@
       const volume = Number(form.elements.volume.value);
       const power = Number(form.elements.power.value);
       const delivery = form.elements.delivery.value === "" ? 0 : Number(form.elements.delivery.value);
+      const country = form.elements.country.value;
 
       if (!price || !volume || !power) return;
 
       const rates = getRates();
+      const exp = COUNTRY_EXPENSES[country];
+
+      // Расходы по стране в рублях
+      const countryExpRub = exp.amount * (rates[exp.currency] || 1);
+
       const rate = rates[currency] || 1;
       const priceRub = price * rate;
       const duty = calcDuty(priceRub, age, volume, rates.EUR);
       const util = calcUtil(age, volume, power);
       const fee = calcFee(priceRub);
-      const total = priceRub + duty + util + fee + delivery + 50000;
+      const total = priceRub + countryExpRub + duty + util + fee + delivery + 50000;
 
       document.querySelector("#calc-total").textContent = formatRubles(total);
       document.querySelector("#result-car").textContent = formatRubles(priceRub);
+      document.querySelector("#result-country-exp").textContent = formatRubles(countryExpRub);
       document.querySelector("#result-duty").textContent = formatRubles(duty);
       document.querySelector("#result-util").textContent = formatRubles(util);
       document.querySelector("#result-fee").textContent = formatRubles(fee);
