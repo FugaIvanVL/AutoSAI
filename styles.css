@@ -636,3 +636,9 @@ input::placeholder{color:#898b85}
   .city-scene .cloud-3{transform:translate(400px,100px)}
   .city-scene .cloud-4{transform:translate(1200px,50px)}
 }
+/* Секция навигационной ссылки на аукционные листы */
+.nav-extra-section {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+  padding-block: 64px;
+}
