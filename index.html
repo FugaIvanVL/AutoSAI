@@ -34,16 +34,21 @@
           <div><strong>до 1 мес.</strong><span>бесплатная стоянка</span></div>
         </div>
       </div>
-      <div class="hero-art" aria-label="Графическая композиция: путь автомобиля из Японии и Китая во Владивосток">
-        <div class="art-top"><span>АВТОСАИ / НАПРАВЛЕНИЯ</span><span>01 — 03</span></div>
-        <div class="art-circle circle-one"></div><div class="art-circle circle-two"></div>
-        <div class="art-kanji" aria-hidden="true">道</div>
-        <div class="art-route">
+      
+      <!-- Блок с фото вместо черного квадрата -->
+      <div class="hero-art" style="background-image: url('hero-car.jpg'); background-size: cover; background-position: center;">
+        <!-- Затемнение для читаемости текста -->
+        <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(20,32,26,0.3) 0%, rgba(20,32,26,0.9) 100%); z-index: 0;"></div>
+        
+        <div class="art-top" style="z-index: 2; color: #fff;"><span>АВТОСАИ / НАПРАВЛЕНИЯ</span><span>01 — 03</span></div>
+        
+        <div class="art-route" style="z-index: 2;">
           <div><span class="route-dot"></span><span>01</span><strong>Япония</strong><small>Подбор и покупка</small></div>
           <div><span class="route-dot"></span><span>02</span><strong>Китай</strong><small>Подбор и покупка</small></div>
           <div><span class="route-dot"></span><span>03</span><strong>Владивосток</strong><small>Получение и отправка</small></div>
         </div>
-        <div class="art-bottom"><span>ПОНЯТНЫЙ ПУТЬ К ВАШЕМУ АВТО</span><span>↗</span></div>
+        
+        <div class="art-bottom" style="z-index: 2; color: #fff;"><span>ПОНЯТНЫЙ ПУТЬ К ВАШЕМУ АВТО</span><span>↗</span></div>
       </div>
     </section>
 
@@ -93,11 +98,21 @@
       </svg>
     </section>
 
-    <!-- Принципы -->
+    <!-- Принципы / О компании -->
     <section class="section principles" id="about">
       <div class="scroll-label" aria-hidden="true">会社 · 信頼</div>
       <div class="container principles-layout">
-        <div><span class="section-index">01 / О КОМПАНИИ</span><h2>Молодая компания.<br>Серьёзный подход.</h2><p class="large-copy">«Работаем и зарабатываем свое имя как честная компания».</p></div>
+        <div>
+          <span class="section-index">01 / О КОМПАНИИ</span>
+          <h2 style="margin-top: 24px; font-size: clamp(32px, 4vw, 48px); line-height: 1.1;">Мы помогаем Клиентам<br>найти авто с историей.</h2>
+          <p class="large-copy" style="font-size: 18px; line-height: 1.6; color: var(--ink); max-width: 480px; margin-top: 24px; font-weight: 500;">
+            Мы помогаем своим Клиентам найти автомобили отличного качества с известной историей!
+          </p>
+          <p style="color: var(--muted); font-size: 15px; line-height: 1.6; max-width: 480px; margin-top: 16px;">
+            Предоставляем услуги по выбору, приобретению и доставке автомобилей из Японии и Китая. 
+            <strong>Подберём, купим, привезём, растаможим и отправим автомобиль к вам в город!</strong>
+          </p>
+        </div>
         <div class="principle-list">
           <div><span>01</span><div><h3>По договору</h3><p>Условия сотрудничества фиксируем до начала работы.</p></div></div>
           <div><span>02</span><div><h3>Без накруток</h3><p>Комиссия компании — 50 000 ₽. Остальные расходы рассчитываются отдельно.</p></div></div>
