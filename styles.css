@@ -639,3 +639,50 @@ input::placeholder{color:#898b85}
   .city-scene .cloud-3{transform:translate(400px,100px)}
   .city-scene .cloud-4{transform:translate(1200px,50px)}
 }
+/* =========================================
+   ФИНАЛЬНЫЕ ПРАВКИ ДЛЯ ПОДВАЛА
+   ========================================= */
+
+/* Делаем 3 колонки в подвале вместо 4 */
+.footer-grid {
+  grid-template-columns: 1.5fr 1fr 1.2fr !important;
+  gap: 60px;
+}
+
+/* Стили для ссылки на email в подвале */
+.footer-grid a[href^="mailto:"] {
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-grid a[href^="mailto:"]:hover {
+  color: #fff !important;
+}
+
+/* Выравниваем верхнюю полосу контактов */
+.contacts-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+@media (max-width: 980px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 800px) {
+  .contacts-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 580px) {
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
