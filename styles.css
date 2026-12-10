@@ -686,3 +686,28 @@ input::placeholder{color:#898b85}
     grid-template-columns: 1fr !important;
   }
 }
+/* Принудительно делаем текст в кнопке WhatsApp белым */
+.contacts-strip .button-dark,
+.contacts-strip .button-dark span {
+  color: #ffffff !important;
+}
+.contacts-strip .button-dark:hover,
+.contacts-strip .button-dark:hover span {
+  color: #ffffff !important;
+}
+
+/* Выравниваем элементы в строке контактов */
+.contacts-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+@media (max-width: 800px) {
+  .contacts-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-top: 10px;
+  }
+}
