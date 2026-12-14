@@ -311,4 +311,45 @@
     loadCbrRates();
     initCarCalculator();
   });
+  /* ===== Подгрузка курсов ЦБ РФ через JSONP ===== */
+window.CBR_RATES = { JPY: null, CNY: null, USD: null, EUR: null, date: null };
+
+window.dataCallback = function (data) {
+  const valute = data.Valute;
+  const getRate = (code) => {
+    if (!valute[code]) return null;
+    return valute[code].Value / valute[code].Nominal;
+  };
+  window.CBR_RATES.JPY = getRate("JPY");
+  window.CBR_RATES.CNY = getRate("CNY");
+  window.CBR_RATES.USD = getRate("USD");
+  window.CBR_RATES.EUR = getRate("EUR");
+  window.CBR_RATES.date = data.Date;
+
+  const list = document.getElementById("cbr-rates-list");
+  const dateNode = document.getElementById("cbr-date");
+  if (list) {
+    const fmt = (v) => (v ? v.toFixed(2) + " ₽" : "—");
+    list.innerHTML = `
+      <span><strong>¥1 (Йена):</strong> ${fmt(window.CBR_RATES.JPY)}</span>
+      <span><strong>¥1 (Юань):</strong> ${fmt(window.CBR_RATES.CNY)}</span>
+      <span><strong>$1:</strong> ${fmt(window.CBR_RATES.USD)}</span>
+      <span><strong>€1:</strong> ${fmt(window.CBR_RATES.EUR)}</span>
+    `;
+  }
+  if (dateNode) dateNode.textContent = "Дата ЦБ: " + data.Date;
+};
+
+const loadCbrRates = () => {
+  const s = document.createElement("script");
+  s.src = "https://www.cbr-xml-daily.ru/daily_jsonp.js";
+  s.async = true;
+  s.onerror = () => {
+    const list = document.getElementById("cbr-rates-list");
+    if (list) list.textContent = "Не удалось загрузить курсы ЦБ. Используются резервные значения.";
+  };
+  document.head.appendChild(s);
+};
+
+document.addEventListener("DOMContentLoaded", loadCbrRates);
 })();
