@@ -143,7 +143,9 @@
   /* ===== 7. Курсы ЦБ РФ через JSONP ===== */
   window.CBR_RATES = { JPY: null, CNY: null, USD: null, EUR: null, date: null };
 
-  window.dataCallback = function (data) {
+  window.CBR_XML_Daily_Ru = function (data) {
+  // ... весь код внутри остаётся без изменений
+};
     const valute = data.Valute;
     const getRate = (code) => {
       if (!valute[code]) return null;
