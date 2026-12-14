@@ -11,11 +11,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Noto+Serif+JP:wght@400;700;900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
-    .cbr-rates{margin-top:24px;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);font-size:14px}
+    .cbr-rates{margin-top:24px;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--white);font-size:14px;color:var(--ink)}
+    .cbr-rates .section-index{color:var(--muted);display:block;margin-bottom:10px}
     .cbr-rates-list{display:flex;gap:24px;flex-wrap:wrap}
     .cbr-rates-list span{white-space:nowrap}
     .cbr-date{margin-top:8px;font-size:12px;color:var(--muted)}
-    .calc-form-head{display:flex;justify-content:space-between;gap:16px;font-size:10px;letter-spacing:.16em;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
     .country-expenses{margin:8px 0 16px;padding:14px 16px;border:1px dashed var(--gold);border-radius:var(--radius);background:var(--soft);font-size:13px;line-height:1.5}
     .country-expenses strong{color:var(--ink)}
     .country-expenses .star{color:var(--accent);font-weight:700}
@@ -72,7 +72,7 @@
         <label for="calc-power">Мощность, л.с.</label>
         <input id="calc-power" name="power" type="number" min="0" step="1" placeholder="Например, 150" required>
 
-        <label for="calc-delivery">Доставка до Владивостока, ₽ <span class="optional">необязательно</span></label>
+        <label for="calc-delivery">Доставка до вашего города, ₽ <span class="optional">необязательно</span></label>
         <input id="calc-delivery" name="delivery" type="number" min="0" step="1000" placeholder="Например, 150 000">
 
         <div class="fixed-fee">
@@ -80,7 +80,7 @@
           <strong>50 000 ₽</strong>
         </div>
 
-        <button class="button button-dark form-submit" type="submit" style="margin-top:20px;">Рассчитать <span aria-hidden="true">↗</span></button>
+        <button class="button button-dark form-submit" type="submit">Рассчитать <span aria-hidden="true">↗</span></button>
         <p class="form-note">Расчёт предварительный. Ставки и курсы могут меняться. Точную сумму уточняйте у менеджера.</p>
       </form>
 
@@ -104,7 +104,7 @@
         <a class="button button-light" href="index.html#request" style="margin-top:16px">Уточнить у менеджера <span aria-hidden="true">↗</span></a>
 
         <div class="cbr-rates" id="cbr-rates">
-          <span class="section-index" style="display:block;margin-bottom:8px;">КУРСЫ ЦБ РФ НА СЕГОДНЯ</span>
+          <span class="section-index">КУРСЫ ЦБ РФ НА СЕГОДНЯ</span>
           <div class="cbr-rates-list" id="cbr-rates-list">Загрузка курсов...</div>
           <div class="cbr-date" id="cbr-date"></div>
         </div>
