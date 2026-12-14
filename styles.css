@@ -711,3 +711,73 @@ input::placeholder{color:#898b85}
     margin-top: 10px;
   }
 }
+/* =========================================
+   РЕАЛИСТИЧНАЯ СЦЕНА: ПОРТ И АВТОВОЗ
+   ========================================= */
+.port-scene {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #1a2528;
+}
+
+.port-svg {
+  display: block;
+  width: 100%;
+  height: clamp(230px, 30vw, 420px);
+}
+
+/* Плавное движение автовоза слева направо */
+.port-scene .autotransporter {
+  animation: autoTransporterDrive 28s linear infinite;
+  will-change: transform;
+}
+
+@keyframes autoTransporterDrive {
+  0%   { transform: translateX(-420px); }
+  100% { transform: translateX(1520px); }
+}
+
+/* Лёгкое вращение колёс (визуально) */
+.port-scene .wheels circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Пульсация красных маячков на кранах */
+.port-scene .crane-beacon {
+  animation: beaconPulse 2.2s ease-in-out infinite alternate;
+}
+@keyframes beaconPulse {
+  from { opacity: 0.35; }
+  to   { opacity: 1; }
+}
+
+/* Лёгкое мерцание бликов на воде */
+.port-scene .port-water-shimmer {
+  animation: waterShimmer 6s ease-in-out infinite alternate;
+}
+@keyframes waterShimmer {
+  from { transform: translateX(-8px); opacity: 0.45; }
+  to   { transform: translateX(8px);  opacity: 0.65; }
+}
+
+/* Уважение к prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .port-scene .autotransporter {
+    animation: none;
+    transform: translateX(480px);
+  }
+  .port-scene .crane-beacon,
+  .port-scene .port-water-shimmer {
+    animation: none;
+  }
+}
+
+@media (max-width: 580px) {
+  .port-svg {
+    height: 220px;
+  }
+}
