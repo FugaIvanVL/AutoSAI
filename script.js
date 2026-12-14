@@ -325,7 +325,7 @@
       const tgBtn = document.getElementById("send-telegram");
 
       if (waBtn) waBtn.href = `https://wa.me/79940160746?text=${text}`;
-      if (tgBtn) tgBtn.href = `https://t.me/+79941026603`;
+      if (tgBtn) tgBtn.href = `https://t.me/autosai25?text=${text}`;
     };
 
     form.addEventListener("submit", (e) => {
