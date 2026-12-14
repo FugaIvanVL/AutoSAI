@@ -21,11 +21,13 @@
     const menuButton = document.querySelector(".menu-toggle");
     const mobileMenu = document.querySelector(".mobile-nav");
     if (!menuButton || !mobileMenu) return;
+
     menuButton.addEventListener("click", () => {
       const isOpen = mobileMenu.classList.toggle("is-open");
       menuButton.setAttribute("aria-expanded", String(isOpen));
       menuButton.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
     });
+
     mobileMenu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", () => {
         mobileMenu.classList.remove("is-open");
@@ -33,6 +35,7 @@
         menuButton.setAttribute("aria-label", "Открыть меню");
       });
     });
+
     document.addEventListener("click", (event) => {
       if (!mobileMenu.classList.contains("is-open")) return;
       if (mobileMenu.contains(event.target) || menuButton.contains(event.target)) return;
@@ -40,6 +43,7 @@
       menuButton.setAttribute("aria-expanded", "false");
       menuButton.setAttribute("aria-label", "Открыть меню");
     });
+
     document.addEventListener("keydown", (event) => {
       if (event.key !== "Escape") return;
       if (!mobileMenu.classList.contains("is-open")) return;
@@ -61,27 +65,33 @@
   const formatRubles = (value) =>
     new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(Math.round(value)) + " ₽";
 
-  /* ===== 4. Форма заявки → WhatsApp ===== */
+  /* ===== 4. Форма заявки на главной → WhatsApp ===== */
   const initRequestForm = () => {
     const requestForm = document.querySelector("[data-whatsapp-form]");
     if (!requestForm) return;
+
     requestForm.addEventListener("submit", (event) => {
       event.preventDefault();
       if (!requestForm.reportValidity()) return;
+
       const name = requestForm.elements.name.value.trim();
       const car = requestForm.elements.car.value.trim();
       const country = requestForm.elements.country.value;
       const budget = requestForm.elements.budget.value.trim();
+
       if (!name || !car) return;
+
       const lines = [
         "Здравствуйте! Хочу обсудить привоз автомобиля с АвтоСАИ.",
         `Меня зовут: ${name}`,
         `Ищу: ${car}`,
         `Направление: ${country}`
       ];
+
       if (budget && Number(budget) >= 0) {
         lines.push(`Планируемый бюджет: ${formatRubles(Number(budget))}`);
       }
+
       const url = "https://wa.me/79940160746?text=" + encodeURIComponent(lines.join("\n"));
       const opened = window.open(url, "_blank", "noopener,noreferrer");
       if (!opened) window.location.href = url;
@@ -94,22 +104,26 @@
       link.addEventListener("click", (event) => {
         const href = link.getAttribute("href");
         if (!href || href === "#" || href === "#main") return;
+
         const target = document.querySelector(href);
         if (!target) return;
+
         event.preventDefault();
         const header = document.querySelector(".site-header");
         const offset = header ? header.offsetHeight + 16 : 16;
         const top = target.getBoundingClientRect().top + window.scrollY - offset;
+
         window.scrollTo({ top, behavior: "smooth" });
         history.replaceState(null, "", href);
       });
     });
   };
 
-  /* ===== 6. Прорисовка вертикальных надписей-свитков ===== */
+  /* ===== 6. Свитки ===== */
   const initScrollLabels = () => {
     const scrollLabels = document.querySelectorAll(".scroll-label");
     if (!scrollLabels.length) return;
+
     if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -119,6 +133,7 @@
           }
         });
       }, { rootMargin: "0px 0px -10% 0px", threshold: 0.15 });
+
       scrollLabels.forEach((el) => io.observe(el));
     } else {
       scrollLabels.forEach((el) => el.classList.add("is-drawn"));
@@ -134,6 +149,7 @@
       if (!valute[code]) return null;
       return valute[code].Value / valute[code].Nominal;
     };
+
     window.CBR_RATES.JPY = getRate("JPY");
     window.CBR_RATES.CNY = getRate("CNY");
     window.CBR_RATES.USD = getRate("USD");
@@ -142,6 +158,7 @@
 
     const list = document.getElementById("cbr-rates-list");
     const dateNode = document.getElementById("cbr-date");
+
     if (list) {
       const fmt = (v) => (v ? v.toFixed(2) + " ₽" : "—");
       list.innerHTML = `
@@ -151,6 +168,7 @@
         <span><strong>€1:</strong> ${fmt(window.CBR_RATES.EUR)}</span>
       `;
     }
+
     if (dateNode) dateNode.textContent = "Дата ЦБ: " + data.Date;
   };
 
@@ -170,7 +188,6 @@
     const form = document.querySelector("#car-calculator");
     if (!form) return;
 
-    // Расходы по стране (в валюте страны)
     const COUNTRY_EXPENSES = {
       japan: { amount: 130000, currency: "JPY", label: "Расходы по Японии" },
       china: { amount: 8000, currency: "CNY", label: "Расходы по Китаю" }
@@ -202,7 +219,11 @@
 
     const getRates = () => {
       if (window.CBR_RATES && window.CBR_RATES.JPY && window.CBR_RATES.CNY && window.CBR_RATES.EUR) {
-        return { JPY: window.CBR_RATES.JPY, CNY: window.CBR_RATES.CNY, EUR: window.CBR_RATES.EUR };
+        return {
+          JPY: window.CBR_RATES.JPY,
+          CNY: window.CBR_RATES.CNY,
+          EUR: window.CBR_RATES.EUR
+        };
       }
       return { JPY: 0.518, CNY: 11.50, EUR: 98.00 };
     };
@@ -218,6 +239,7 @@
         else rateEur = 3.6;
         return rateEur * volume * EUR;
       }
+
       if (age === "over5") {
         let rateEur = 0;
         if (volume <= 1000) rateEur = 3.0;
@@ -227,6 +249,7 @@
         else rateEur = 5.7;
         return rateEur * volume * EUR;
       }
+
       const priceEur = priceRub / EUR;
       let percent = 0, minRate = 0;
       if (priceEur <= 8500) { percent = 0.54; minRate = 2.5; }
@@ -235,6 +258,7 @@
       else if (priceEur <= 84500) { percent = 0.48; minRate = 7.5; }
       else if (priceEur <= 169000) { percent = 0.48; minRate = 15; }
       else { percent = 0.48; minRate = 20; }
+
       return Math.max(priceRub * percent, minRate * volume * EUR);
     };
 
@@ -260,8 +284,53 @@
       return 49240;
     };
 
+    const updateMessengerLinks = (data) => {
+      const fmt = (v) => formatRubles(v);
+
+      const ageText = {
+        under3: "до 3 лет",
+        "3to5": "от 3 до 5 лет",
+        over5: "старше 5 лет"
+      }[data.age] || "—";
+
+      const countryText = {
+        japan: "Япония",
+        china: "Китай"
+      }[data.country] || "—";
+
+      const currencyText = data.currency === "JPY" ? "йен" : "юаней";
+
+      const lines = [
+        "Здравствуйте! Хочу уточнить расчёт стоимости привоза автомобиля с АвтоСАИ.",
+        "",
+        `Страна: ${countryText}`,
+        `Стоимость автомобиля: ${data.price} ${currencyText} (${fmt(data.priceRub)})`,
+        `Возраст: ${ageText}`,
+        `Объём двигателя: ${data.volume} см³`,
+        `Мощность: ${data.power} л.с.`,
+        `Расходы по стране: ${fmt(data.countryExpRub)}`,
+        `Пошлина: ${fmt(data.duty)}`,
+        `Утильсбор: ${fmt(data.util)}`,
+        `Таможенный сбор: ${fmt(data.fee)}`,
+        data.delivery ? `Доставка: ${fmt(data.delivery)}` : "Доставка: не указана",
+        "",
+        `Ориентировочный итог: ${fmt(data.total)}`,
+        "",
+        "Прошу связаться со мной для уточнения."
+      ];
+
+      const text = encodeURIComponent(lines.join("\n"));
+
+      const waBtn = document.getElementById("send-whatsapp");
+      const tgBtn = document.getElementById("send-telegram");
+
+      if (waBtn) waBtn.href = `https://wa.me/79940160746?text=${text}`;
+      if (tgBtn) tgBtn.href = `https://t.me/+79941026603`;
+    };
+
     form.addEventListener("submit", (e) => {
       e.preventDefault();
+
       const price = Number(form.elements.price.value);
       const currency = form.elements.currency.value;
       const age = form.elements.age.value;
@@ -275,9 +344,7 @@
       const rates = getRates();
       const exp = COUNTRY_EXPENSES[country];
 
-      // Расходы по стране в рублях
       const countryExpRub = exp.amount * (rates[exp.currency] || 1);
-
       const rate = rates[currency] || 1;
       const priceRub = price * rate;
       const duty = calcDuty(priceRub, age, volume, rates.EUR);
@@ -294,6 +361,11 @@
       document.querySelector("#result-delivery").textContent = delivery ? formatRubles(delivery) : "Не указана";
       document.querySelector("#calc-status").textContent =
         "Ориентир по введённым параметрам. Точный расчёт — у менеджера.";
+
+      updateMessengerLinks({
+        price, currency, age, volume, power, delivery, country,
+        priceRub, countryExpRub, duty, util, fee, total
+      });
     });
   };
 
@@ -303,6 +375,7 @@
       loadPart("header.html", "site-header"),
       loadPart("footer.html", "site-footer")
     ]);
+
     initMenu();
     initYear();
     initRequestForm();
@@ -311,45 +384,4 @@
     loadCbrRates();
     initCarCalculator();
   });
-  /* ===== Подгрузка курсов ЦБ РФ через JSONP ===== */
-window.CBR_RATES = { JPY: null, CNY: null, USD: null, EUR: null, date: null };
-
-window.dataCallback = function (data) {
-  const valute = data.Valute;
-  const getRate = (code) => {
-    if (!valute[code]) return null;
-    return valute[code].Value / valute[code].Nominal;
-  };
-  window.CBR_RATES.JPY = getRate("JPY");
-  window.CBR_RATES.CNY = getRate("CNY");
-  window.CBR_RATES.USD = getRate("USD");
-  window.CBR_RATES.EUR = getRate("EUR");
-  window.CBR_RATES.date = data.Date;
-
-  const list = document.getElementById("cbr-rates-list");
-  const dateNode = document.getElementById("cbr-date");
-  if (list) {
-    const fmt = (v) => (v ? v.toFixed(2) + " ₽" : "—");
-    list.innerHTML = `
-      <span><strong>¥1 (Йена):</strong> ${fmt(window.CBR_RATES.JPY)}</span>
-      <span><strong>¥1 (Юань):</strong> ${fmt(window.CBR_RATES.CNY)}</span>
-      <span><strong>$1:</strong> ${fmt(window.CBR_RATES.USD)}</span>
-      <span><strong>€1:</strong> ${fmt(window.CBR_RATES.EUR)}</span>
-    `;
-  }
-  if (dateNode) dateNode.textContent = "Дата ЦБ: " + data.Date;
-};
-
-const loadCbrRates = () => {
-  const s = document.createElement("script");
-  s.src = "https://www.cbr-xml-daily.ru/daily_jsonp.js";
-  s.async = true;
-  s.onerror = () => {
-    const list = document.getElementById("cbr-rates-list");
-    if (list) list.textContent = "Не удалось загрузить курсы ЦБ. Используются резервные значения.";
-  };
-  document.head.appendChild(s);
-};
-
-document.addEventListener("DOMContentLoaded", loadCbrRates);
 })();
