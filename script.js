@@ -402,13 +402,14 @@
       });
     });
   };
+
   /* ===== 9. Снег на всех страницах ===== */
   const initSnow = () => {
     if (document.getElementById("snow-canvas")) return;
 
     const canvas = document.createElement("canvas");
     canvas.id = "snow-canvas";
-    canvas.style.cssText = "position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;";
+    canvas.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;";
     document.body.appendChild(canvas);
 
     const ctx = canvas.getContext("2d");
@@ -462,6 +463,7 @@
 
     animate();
   };
+
   /* ===== Запуск ===== */
   const init = async () => {
     await Promise.all([
@@ -484,65 +486,4 @@
   } else {
     init();
   }
-    /* ===== 9. Снег на всех страницах ===== */
-  const initSnow = () => {
-    // Если канвас уже есть — не создаём второй
-    if (document.getElementById("snow-canvas")) return;
-
-    const canvas = document.createElement("canvas");
-    canvas.id = "snow-canvas";
-    canvas.style.cssText = "position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:9999;";
-    document.body.appendChild(canvas);
-
-    const ctx = canvas.getContext("2d");
-    let width, height;
-    let particles = [];
-
-    const resize = () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    };
-    window.addEventListener("resize", resize);
-    resize();
-
-    const particleCount = 150;
-    const colors = ["#ffffff", "#fdfaf1", "#e6e2d8"];
-
-    for (let i = 0; i < particleCount; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        radius: Math.random() * 2 + 1,
-        speedY: Math.random() * 1 + 0.5,
-        speedX: Math.random() * 1 - 0.5,
-        color: colors[Math.floor(Math.random() * colors.length)]
-      });
-    }
-
-    const animate = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < particleCount; i++) {
-        const p = particles[i];
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.fill();
-
-        p.y += p.speedY;
-        p.x += p.speedX;
-
-        if (p.y > height + 10) {
-          p.y = -10;
-          p.x = Math.random() * width;
-        }
-        if (p.x > width + 10) p.x = -10;
-        if (p.x < -10) p.x = width + 10;
-      }
-      requestAnimationFrame(animate);
-    };
-
-    animate();
-  };
 })();
