@@ -65,21 +65,21 @@
   const formatRubles = (value) =>
     new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 0 }).format(Math.round(value)) + " ₽";
 
-  /* ===== 4. Форма заявки на главной → WhatsApp ===== */
+  /* ===== 4. Форма заявки → WhatsApp / Telegram ===== */
   const initRequestForm = () => {
     const requestForm = document.querySelector("[data-whatsapp-form]");
     if (!requestForm) return;
 
-    requestForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!requestForm.reportValidity()) return;
-
+    const buildMessage = () => {
       const name = requestForm.elements.name.value.trim();
       const car = requestForm.elements.car.value.trim();
       const country = requestForm.elements.country.value;
       const budget = requestForm.elements.budget.value.trim();
 
-      if (!name || !car) return;
+      if (!name || !car) {
+        requestForm.reportValidity();
+        return null;
+      }
 
       const lines = [
         "Здравствуйте! Хочу обсудить привоз автомобиля с АвтоСАИ.",
@@ -92,10 +92,44 @@
         lines.push(`Планируемый бюджет: ${formatRubles(Number(budget))}`);
       }
 
-      const url = "https://wa.me/79940160746?text=" + encodeURIComponent(lines.join("\n"));
+      return lines.join("\n");
+    };
+
+    const openMessenger = (type) => {
+      const text = buildMessage();
+      if (!text) return;
+
+      const encoded = encodeURIComponent(text);
+      let url = "";
+
+      if (type === "whatsapp") {
+        url = "https://wa.me/79940160746?text=" + encoded;
+      } else if (type === "telegram") {
+        url = "https://t.me/autosai25?text=" + encoded;
+      }
+
+      if (!url) return;
+
       const opened = window.open(url, "_blank", "noopener,noreferrer");
       if (!opened) window.location.href = url;
-    });
+    };
+
+    const waBtn = requestForm.querySelector('[data-send="whatsapp"]');
+    const tgBtn = requestForm.querySelector('[data-send="telegram"]');
+
+    if (waBtn) {
+      waBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        openMessenger("whatsapp");
+      });
+    }
+
+    if (tgBtn) {
+      tgBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        openMessenger("telegram");
+      });
+    }
   };
 
   /* ===== 5. Плавный скролл к якорям ===== */
@@ -144,8 +178,6 @@
   window.CBR_RATES = { JPY: null, CNY: null, USD: null, EUR: null, date: null };
 
   window.CBR_XML_Daily_Ru = function (data) {
-  // ... весь код внутри остаётся без изменений
-};
     const valute = data.Valute;
     const getRate = (code) => {
       if (!valute[code]) return null;
@@ -372,7 +404,7 @@
   };
 
   /* ===== Запуск ===== */
-  document.addEventListener("DOMContentLoaded", async () => {
+  const init = async () => {
     await Promise.all([
       loadPart("header.html", "site-header"),
       loadPart("footer.html", "site-footer")
@@ -385,5 +417,11 @@
     initScrollLabels();
     loadCbrRates();
     initCarCalculator();
-  });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
 })();
