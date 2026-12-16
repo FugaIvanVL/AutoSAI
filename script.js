@@ -464,7 +464,28 @@
 
     animate();
   };
+  /* ===== 10. Cookie-баннер ===== */
+  const initCookieBanner = () => {
+    const KEY = "autosai-cookie-ok";
+    try {
+      if (localStorage.getItem(KEY) === "1") return;
+    } catch (e) {}
 
+    const banner = document.createElement("div");
+    banner.className = "cookie-banner";
+    banner.innerHTML = `
+      <span>Мы используем cookie для корректной работы сайта. Продолжая пользоваться сайтом, вы соглашаетесь с <a href="privacy.html">Политикой обработки персональных данных</a>.</span>
+      <button type="button" class="cookie-accept">Принять</button>
+    `;
+    document.body.appendChild(banner);
+
+    const btn = banner.querySelector(".cookie-accept");
+    btn.addEventListener("click", () => {
+      try { localStorage.setItem(KEY, "1"); } catch (e) {}
+      banner.classList.add("is-hidden");
+      setTimeout(() => banner.remove(), 300);
+    });
+  };
   /* ===== Запуск ===== */
   const init = async () => {
     await Promise.all([
@@ -480,6 +501,7 @@
     loadCbrRates();
     initCarCalculator();
     initSnow();
+    initCookieBanner();
   };
 
   if (document.readyState === "loading") {
