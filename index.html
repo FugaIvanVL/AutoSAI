@@ -456,7 +456,10 @@
 
           <label for="request-budget">Планируемый бюджет, ₽ <span class="optional">необязательно</span></label>
           <input id="request-budget" name="budget" type="number" min="0" step="1000" inputmode="numeric" placeholder="Например, 1 500 000">
-
+          <label class="consent-check" for="request-consent" style="display:flex; gap:10px; align-items:flex-start; font-size:12px; line-height:1.5; margin:0 0 12px; cursor:pointer;">
+            <input id="request-consent" name="consent" type="checkbox" required style="width:16px; height:16px; margin-top:3px; accent-color: var(--accent);">
+            <span>Я согласен на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" style="text-decoration:underline;">Политикой обработки персональных данных</a>.</span>
+          </label>
           <div class="request-actions" style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px;">
             <button class="button button-dark form-submit" type="button" data-send="whatsapp" style="width: 100%;">
               Написать в WhatsApp <span aria-hidden="true"></span>
