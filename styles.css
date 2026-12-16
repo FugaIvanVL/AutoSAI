@@ -451,3 +451,56 @@ input::placeholder{color:#898b85}
   .port-scene .autotransporter{animation:none;transform:translateX(480px)}
   .port-scene .crane-beacon,.port-scene .water-reflection{animation:none}
 }
+/* ===== Cookie-баннер ===== */
+.cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 10000;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  background: #14201a;
+  color: #f3f2ee;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  transition: opacity 0.3s, transform 0.3s;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.cookie-banner.is-hidden {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.cookie-banner a {
+  color: var(--gold);
+  text-decoration: underline;
+}
+.cookie-banner .cookie-accept {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.cookie-banner .cookie-accept:hover {
+  background: #a22b23;
+}
+@media (max-width: 580px) {
+  .cookie-banner {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    padding: 12px 14px;
+    font-size: 12px;
+  }
+}
