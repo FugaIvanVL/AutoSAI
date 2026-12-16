@@ -76,7 +76,8 @@
       const country = requestForm.elements.country.value;
       const budget = requestForm.elements.budget.value.trim();
 
-      if (!name || !car) {
+           const consent = requestForm.elements.consent;
+      if (!name || !car || (consent && !consent.checked)) {
         requestForm.reportValidity();
         return null;
       }
